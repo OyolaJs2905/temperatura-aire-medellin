@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Confiabilidad,
   DiaMaximo,
@@ -202,26 +203,28 @@ function TablaRanking({ estacion }: { estacion: Estacion }) {
       {top.map((d) => {
         const ancho = 30 + 70 * ((d.maximo - minValor) / rango);
         return (
-          <li
-            key={d.fecha}
-            className="grid grid-cols-[2rem_1fr_auto] items-center gap-2 text-sm"
-          >
-            <span className="text-right font-mono text-slate-500">
-              {d.puesto}
-            </span>
-            <span className="relative overflow-hidden rounded bg-slate-800">
-              <span
-                className="absolute inset-y-0 left-0 bg-amber-500/25"
-                style={{ width: `${ancho}%` }}
-              />
-              <span className="relative px-2 py-1 text-slate-200">
-                {fechaLarga(d.fecha)}{" "}
-                <span className="text-xs text-slate-500">({d.hora_maximo})</span>
+          <li key={d.fecha}>
+            <Link
+              href={`/dia/${d.fecha}`}
+              className="grid grid-cols-[2rem_1fr_auto] items-center gap-2 rounded text-sm hover:bg-slate-800/50"
+            >
+              <span className="text-right font-mono text-slate-500">
+                {d.puesto}
               </span>
-            </span>
-            <span className="font-mono font-semibold text-amber-300">
-              {d.maximo} {estacion.unidad_medida}
-            </span>
+              <span className="relative overflow-hidden rounded bg-slate-800">
+                <span
+                  className="absolute inset-y-0 left-0 bg-amber-500/25"
+                  style={{ width: `${ancho}%` }}
+                />
+                <span className="relative px-2 py-1 text-slate-200">
+                  {fechaLarga(d.fecha)}{" "}
+                  <span className="text-xs text-slate-500">({d.hora_maximo})</span>
+                </span>
+              </span>
+              <span className="pr-1 font-mono font-semibold text-amber-300">
+                {d.maximo} {estacion.unidad_medida}
+              </span>
+            </Link>
           </li>
         );
       })}

@@ -62,3 +62,13 @@ export type PatronMesHora = {
   sensor: string;
   estaciones: Record<string, { por_mes: PatronMes[]; por_hora: PatronHora[] }>;
 };
+
+export type Lectura = { hora: string; valor: number };
+
+export type DetalleDia = {
+  fecha: string;
+  sensor: string;
+  generado_en: string;
+  ultimo_dato: string | null;
+  estaciones: Record<string, Lectura[]>;
+};
