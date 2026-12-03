@@ -15,6 +15,7 @@ export async function servirJson(archivo: string): Promise<NextResponse> {
     return NextResponse.json(datos, {
       status: 200,
       headers: {
+        "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": CACHE_10_MIN,
         "X-Origen": origen,
       },
