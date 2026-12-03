@@ -19,8 +19,11 @@ export function usarDatos<T>(url: string): Estado<T> {
     setEstado({ fase: "cargando" });
 
     (async () => {
+      const ctrl = new AbortController();
+      const limite = setTimeout(() => ctrl.abort(), 20_000); // 20 s
       try {
-        const r = await fetch(url);
+        const r = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(limite);
         if (!r.ok) {
           let mensaje = `El servidor respondió ${r.status}.`;
           try {
@@ -35,11 +38,14 @@ export function usarDatos<T>(url: string): Estado<T> {
         const datos = (await r.json()) as T;
         if (vivo) setEstado({ fase: "listo", datos });
       } catch (e) {
+        clearTimeout(limite);
+        const abortado = e instanceof DOMException && e.name === "AbortError";
         if (vivo) {
           setEstado({
             fase: "error",
-            mensaje:
-              "No se pudo contactar al servidor. Revisá que esté corriendo (npm run dev).",
+            mensaje: abortado
+              ? "La descarga tardó demasiado (más de 20 s) y se canceló. Probá recargar."
+              : "No se pudo contactar al servidor. Revisá que esté corriendo (npm run dev) y que el túnel siga activo.",
           });
         }
       }

@@ -24,15 +24,31 @@ export function fechaCorta(iso: string): string {
   return `${Number(d)} ${MESES_CORTOS[mi] ?? m}`;
 }
 
-/** Marca ISO con hora UTC -> texto legible en hora local del navegador. */
+/** Marca ISO con hora UTC -> texto legible, sin depender de Intl del navegador. */
 export function marcaLegible(iso: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString("es-CO", {
-    year: "numeric", month: "short", day: "numeric",
-    hour: "2-digit", minute: "2-digit",
-  });
+  // Formateo manual en hora local, sin toLocaleString (que falla en algunos
+  // navegadores Android con datos de internacionalización recortados).
+  const dia = d.getDate();
+  const mes = MESES_CORTOS[d.getMonth()] ?? String(d.getMonth() + 1);
+  const anio = d.getFullYear();
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${dia} ${mes} ${anio}, ${hh}:${mm}`;
+}
+
+/** Entero con separador de miles de puntos (es-CO), sin Intl. '10900' -> '10.900'. */
+export function miles(n: number): string {
+  const neg = n < 0;
+  const s = String(Math.abs(Math.trunc(n)));
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 === 0) out += ".";
+    out += s[i];
+  }
+  return neg ? `-${out}` : out;
 }
 
 /** Días del año (366 en bisiesto). */

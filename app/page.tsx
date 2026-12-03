@@ -12,6 +12,7 @@ import { usarDatos } from "@/lib/usarDatos";
 import {
   fechaLarga,
   marcaLegible,
+  miles,
   nombreEstacionCorto,
 } from "@/lib/formato";
 import { FranjaAnual } from "./FranjaAnual";
@@ -110,7 +111,7 @@ function Ranking({
         {estacion.descripcion_sensor.toLowerCase()}. Datos del{" "}
         {estacion.primer_dia ? fechaLarga(estacion.primer_dia) : "—"} al{" "}
         {estacion.ultimo_dia ? fechaLarga(estacion.ultimo_dia) : "—"} (
-        {estacion.total_dias.toLocaleString("es-CO")} días con dato).
+        {miles(estacion.total_dias)} días con dato).
       </p>
 
       {/* Franja anual */}

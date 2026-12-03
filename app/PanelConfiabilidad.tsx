@@ -1,6 +1,7 @@
 "use client";
 
 import { Confiabilidad } from "@/lib/tipos";
+import { miles } from "@/lib/formato";
 
 export function PanelConfiabilidad({ datos }: { datos: Confiabilidad }) {
   const { rechazados, maximo_sin_limpiar, maximo_limpio, unidad } = datos;
@@ -37,7 +38,7 @@ export function PanelConfiabilidad({ datos }: { datos: Confiabilidad }) {
       {/* Filas rechazadas por motivo */}
       <div className="mt-4">
         <div className="text-sm font-medium text-slate-200">
-          Filas descartadas por la limpieza: {rechazados.total.toLocaleString("es-CO")}
+          Filas descartadas por la limpieza: {miles(rechazados.total)}
         </div>
         <ul className="mt-2 space-y-1">
           {rechazados.por_motivo.map((m) => (
@@ -47,7 +48,7 @@ export function PanelConfiabilidad({ datos }: { datos: Confiabilidad }) {
             >
               <span className="min-w-0 text-slate-300">{etiquetaMotivo(m.motivo)}</span>
               <span className="shrink-0 font-mono text-slate-100">
-                {m.filas.toLocaleString("es-CO")}
+                {miles(m.filas)}
               </span>
             </li>
           ))}
