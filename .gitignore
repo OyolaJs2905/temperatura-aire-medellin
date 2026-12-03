@@ -2,6 +2,9 @@
 data/generated/
 data/raw/
 
+# Detalle de lecturas: archivo grande (~20 MB), no se sube ni como respaldo
+data/backup/detalle_lecturas.json
+
 # Python
 .venv/
 __pycache__/
@@ -21,3 +24,7 @@ out/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Logs del servidor de desarrollo
+dev.out.log
+dev.err.log

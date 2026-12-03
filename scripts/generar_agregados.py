@@ -263,9 +263,19 @@ def escribir_json(ruta: Path, datos: dict) -> None:
         f.write("\n")
 
 
+# detalle_lecturas.json es muy grande (serie de 2 min por varios años, ~20 MB).
+# Se genera en data/generated/ para la pantalla de detalle, pero NO se copia al
+# respaldo ni se sube a git (regla de AGENTS.md: no subir archivos grandes).
+# La pantalla de detalle (etapa posterior) servirá el detalle por día, no todo junto.
+NO_BACKUP = {"detalle_lecturas.json"}
+
+
 def copiar_a_backup(generados: Path, backup: Path) -> None:
     backup.mkdir(parents=True, exist_ok=True)
     for j in sorted(generados.glob("*.json")):
+        if j.name in NO_BACKUP:
+            print(f"  (no se respalda {j.name}: archivo grande)")
+            continue
         shutil.copy2(j, backup / j.name)
 
 
