@@ -2,6 +2,14 @@
 const nextConfig = {
   // No usar output: 'export' — los datos se sirven con route handlers.
   reactStrictMode: true,
+  // Permite que `next dev` acepte peticiones desde el túnel (Cloudflare) y desde
+  // la IP de la red local. Sin esto, Next responde "Unauthorized" (que el túnel
+  // reporta como 403) a cualquier host que no sea localhost.
+  allowedDevOrigins: [
+    "*.trycloudflare.com",
+    "*.loca.lt",
+    "192.168.1.1",
+  ],
   // Evitar que `next dev`/`next build` modifiquen el AGENTS.md del proyecto.
   agentRules: false,
   experimental: {

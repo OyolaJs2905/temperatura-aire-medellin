@@ -29,5 +29,12 @@ Thumbs.db
 dev.out.log
 dev.err.log
 
+# Logs y temporales de diagnóstico (túnel, capturas)
+cf.log
+_*.png
+_*.log
+_*.dom
+_diag.py
+
 # TypeScript incremental build info
 tsconfig.tsbuildinfo
