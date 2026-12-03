@@ -1,0 +1,23 @@
+# Datos regenerables (el respaldo sí se sube)
+data/generated/
+data/raw/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+.vercel/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,703 @@
+{
+  "generado_en": "2026-12-03T01:26:49+00:00",
+  "ultimo_dato": "2026-12-01",
+  "sensor": "0069",
+  "estaciones": {
+    "0027010810": {
+      "por_mes": [
+        {
+          "mes": 1,
+          "dias": 61,
+          "promedio_maximo": 18.7,
+          "maximo": 21.1
+        },
+        {
+          "mes": 2,
+          "dias": 32,
+          "promedio_maximo": 18.4,
+          "maximo": 21.0
+        },
+        {
+          "mes": 3,
+          "dias": 54,
+          "promedio_maximo": 18.7,
+          "maximo": 21.2
+        },
+        {
+          "mes": 4,
+          "dias": 60,
+          "promedio_maximo": 19.1,
+          "maximo": 21.6
+        },
+        {
+          "mes": 5,
+          "dias": 57,
+          "promedio_maximo": 19.7,
+          "maximo": 23.2
+        },
+        {
+          "mes": 6,
+          "dias": 60,
+          "promedio_maximo": 19.5,
+          "maximo": 21.4
+        },
+        {
+          "mes": 7,
+          "dias": 53,
+          "promedio_maximo": 19.6,
+          "maximo": 22.6
+        },
+        {
+          "mes": 8,
+          "dias": 43,
+          "promedio_maximo": 19.7,
+          "maximo": 21.8
+        },
+        {
+          "mes": 9,
+          "dias": 55,
+          "promedio_maximo": 19.7,
+          "maximo": 22.0
+        },
+        {
+          "mes": 10,
+          "dias": 64,
+          "promedio_maximo": 19.0,
+          "maximo": 23.0
+        },
+        {
+          "mes": 11,
+          "dias": 85,
+          "promedio_maximo": 18.9,
+          "maximo": 21.7
+        },
+        {
+          "mes": 12,
+          "dias": 61,
+          "promedio_maximo": 18.2,
+          "maximo": 20.9
+        }
+      ],
+      "por_hora": [
+        {
+          "hora": 0,
+          "dias": 5
+        },
+        {
+          "hora": 1,
+          "dias": 0
+        },
+        {
+          "hora": 2,
+          "dias": 0
+        },
+        {
+          "hora": 3,
+          "dias": 0
+        },
+        {
+          "hora": 4,
+          "dias": 0
+        },
+        {
+          "hora": 5,
+          "dias": 0
+        },
+        {
+          "hora": 6,
+          "dias": 0
+        },
+        {
+          "hora": 7,
+          "dias": 0
+        },
+        {
+          "hora": 8,
+          "dias": 0
+        },
+        {
+          "hora": 9,
+          "dias": 0
+        },
+        {
+          "hora": 10,
+          "dias": 0
+        },
+        {
+          "hora": 11,
+          "dias": 6
+        },
+        {
+          "hora": 12,
+          "dias": 18
+        },
+        {
+          "hora": 13,
+          "dias": 19
+        },
+        {
+          "hora": 14,
+          "dias": 24
+        },
+        {
+          "hora": 15,
+          "dias": 30
+        },
+        {
+          "hora": 16,
+          "dias": 34
+        },
+        {
+          "hora": 17,
+          "dias": 59
+        },
+        {
+          "hora": 18,
+          "dias": 110
+        },
+        {
+          "hora": 19,
+          "dias": 167
+        },
+        {
+          "hora": 20,
+          "dias": 162
+        },
+        {
+          "hora": 21,
+          "dias": 50
+        },
+        {
+          "hora": 22,
+          "dias": 1
+        },
+        {
+          "hora": 23,
+          "dias": 0
+        }
+      ]
+    },
+    "0027015290": {
+      "por_mes": [
+        {
+          "mes": 1,
+          "dias": 400,
+          "promedio_maximo": 25.9,
+          "maximo": 31.3
+        },
+        {
+          "mes": 2,
+          "dias": 337,
+          "promedio_maximo": 26.4,
+          "maximo": 33.3
+        },
+        {
+          "mes": 3,
+          "dias": 394,
+          "promedio_maximo": 25.9,
+          "maximo": 31.5
+        },
+        {
+          "mes": 4,
+          "dias": 364,
+          "promedio_maximo": 25.7,
+          "maximo": 31.2
+        },
+        {
+          "mes": 5,
+          "dias": 395,
+          "promedio_maximo": 25.8,
+          "maximo": 31.6
+        },
+        {
+          "mes": 6,
+          "dias": 361,
+          "promedio_maximo": 25.9,
+          "maximo": 31.2
+        },
+        {
+          "mes": 7,
+          "dias": 363,
+          "promedio_maximo": 25.9,
+          "maximo": 31.2
+        },
+        {
+          "mes": 8,
+          "dias": 399,
+          "promedio_maximo": 26.0,
+          "maximo": 31.4
+        },
+        {
+          "mes": 9,
+          "dias": 409,
+          "promedio_maximo": 26.2,
+          "maximo": 31.8
+        },
+        {
+          "mes": 10,
+          "dias": 426,
+          "promedio_maximo": 25.4,
+          "maximo": 31.3
+        },
+        {
+          "mes": 11,
+          "dias": 378,
+          "promedio_maximo": 25.0,
+          "maximo": 30.2
+        },
+        {
+          "mes": 12,
+          "dias": 399,
+          "promedio_maximo": 25.2,
+          "maximo": 30.7
+        }
+      ],
+      "por_hora": [
+        {
+          "hora": 0,
+          "dias": 7
+        },
+        {
+          "hora": 1,
+          "dias": 2
+        },
+        {
+          "hora": 2,
+          "dias": 0
+        },
+        {
+          "hora": 3,
+          "dias": 0
+        },
+        {
+          "hora": 4,
+          "dias": 0
+        },
+        {
+          "hora": 5,
+          "dias": 0
+        },
+        {
+          "hora": 6,
+          "dias": 1
+        },
+        {
+          "hora": 7,
+          "dias": 4
+        },
+        {
+          "hora": 8,
+          "dias": 7
+        },
+        {
+          "hora": 9,
+          "dias": 11
+        },
+        {
+          "hora": 10,
+          "dias": 71
+        },
+        {
+          "hora": 11,
+          "dias": 330
+        },
+        {
+          "hora": 12,
+          "dias": 790
+        },
+        {
+          "hora": 13,
+          "dias": 1278
+        },
+        {
+          "hora": 14,
+          "dias": 1141
+        },
+        {
+          "hora": 15,
+          "dias": 734
+        },
+        {
+          "hora": 16,
+          "dias": 212
+        },
+        {
+          "hora": 17,
+          "dias": 22
+        },
+        {
+          "hora": 18,
+          "dias": 6
+        },
+        {
+          "hora": 19,
+          "dias": 3
+        },
+        {
+          "hora": 20,
+          "dias": 1
+        },
+        {
+          "hora": 21,
+          "dias": 2
+        },
+        {
+          "hora": 22,
+          "dias": 2
+        },
+        {
+          "hora": 23,
+          "dias": 1
+        }
+      ]
+    },
+    "0027015300": {
+      "por_mes": [
+        {
+          "mes": 1,
+          "dias": 155,
+          "promedio_maximo": 25.7,
+          "maximo": 31.9
+        },
+        {
+          "mes": 2,
+          "dias": 141,
+          "promedio_maximo": 25.9,
+          "maximo": 31.1
+        },
+        {
+          "mes": 3,
+          "dias": 146,
+          "promedio_maximo": 25.7,
+          "maximo": 31.9
+        },
+        {
+          "mes": 4,
+          "dias": 159,
+          "promedio_maximo": 25.6,
+          "maximo": 31.7
+        },
+        {
+          "mes": 5,
+          "dias": 186,
+          "promedio_maximo": 25.5,
+          "maximo": 31.8
+        },
+        {
+          "mes": 6,
+          "dias": 182,
+          "promedio_maximo": 26.5,
+          "maximo": 32.9
+        },
+        {
+          "mes": 7,
+          "dias": 186,
+          "promedio_maximo": 27.0,
+          "maximo": 32.3
+        },
+        {
+          "mes": 8,
+          "dias": 164,
+          "promedio_maximo": 26.3,
+          "maximo": 32.2
+        },
+        {
+          "mes": 9,
+          "dias": 150,
+          "promedio_maximo": 26.3,
+          "maximo": 32.5
+        },
+        {
+          "mes": 10,
+          "dias": 141,
+          "promedio_maximo": 25.4,
+          "maximo": 31.9
+        },
+        {
+          "mes": 11,
+          "dias": 117,
+          "promedio_maximo": 25.7,
+          "maximo": 30.8
+        },
+        {
+          "mes": 12,
+          "dias": 135,
+          "promedio_maximo": 25.4,
+          "maximo": 31.7
+        }
+      ],
+      "por_hora": [
+        {
+          "hora": 0,
+          "dias": 4
+        },
+        {
+          "hora": 1,
+          "dias": 0
+        },
+        {
+          "hora": 2,
+          "dias": 0
+        },
+        {
+          "hora": 3,
+          "dias": 0
+        },
+        {
+          "hora": 4,
+          "dias": 0
+        },
+        {
+          "hora": 5,
+          "dias": 0
+        },
+        {
+          "hora": 6,
+          "dias": 0
+        },
+        {
+          "hora": 7,
+          "dias": 0
+        },
+        {
+          "hora": 8,
+          "dias": 7
+        },
+        {
+          "hora": 9,
+          "dias": 8
+        },
+        {
+          "hora": 10,
+          "dias": 25
+        },
+        {
+          "hora": 11,
+          "dias": 122
+        },
+        {
+          "hora": 12,
+          "dias": 268
+        },
+        {
+          "hora": 13,
+          "dias": 478
+        },
+        {
+          "hora": 14,
+          "dias": 459
+        },
+        {
+          "hora": 15,
+          "dias": 347
+        },
+        {
+          "hora": 16,
+          "dias": 121
+        },
+        {
+          "hora": 17,
+          "dias": 15
+        },
+        {
+          "hora": 18,
+          "dias": 3
+        },
+        {
+          "hora": 19,
+          "dias": 3
+        },
+        {
+          "hora": 20,
+          "dias": 0
+        },
+        {
+          "hora": 21,
+          "dias": 0
+        },
+        {
+          "hora": 22,
+          "dias": 1
+        },
+        {
+          "hora": 23,
+          "dias": 1
+        }
+      ]
+    },
+    "0027015330": {
+      "por_mes": [
+        {
+          "mes": 1,
+          "dias": 334,
+          "promedio_maximo": 28.2,
+          "maximo": 32.5
+        },
+        {
+          "mes": 2,
+          "dias": 288,
+          "promedio_maximo": 28.8,
+          "maximo": 33.9
+        },
+        {
+          "mes": 3,
+          "dias": 346,
+          "promedio_maximo": 28.5,
+          "maximo": 33.6
+        },
+        {
+          "mes": 4,
+          "dias": 349,
+          "promedio_maximo": 28.2,
+          "maximo": 33.5
+        },
+        {
+          "mes": 5,
+          "dias": 334,
+          "promedio_maximo": 28.4,
+          "maximo": 33.8
+        },
+        {
+          "mes": 6,
+          "dias": 343,
+          "promedio_maximo": 28.7,
+          "maximo": 33.8
+        },
+        {
+          "mes": 7,
+          "dias": 352,
+          "promedio_maximo": 29.3,
+          "maximo": 33.4
+        },
+        {
+          "mes": 8,
+          "dias": 335,
+          "promedio_maximo": 29.3,
+          "maximo": 32.8
+        },
+        {
+          "mes": 9,
+          "dias": 318,
+          "promedio_maximo": 28.8,
+          "maximo": 33.9
+        },
+        {
+          "mes": 10,
+          "dias": 334,
+          "promedio_maximo": 27.6,
+          "maximo": 32.9
+        },
+        {
+          "mes": 11,
+          "dias": 304,
+          "promedio_maximo": 27.5,
+          "maximo": 32.8
+        },
+        {
+          "mes": 12,
+          "dias": 328,
+          "promedio_maximo": 28.0,
+          "maximo": 33.0
+        }
+      ],
+      "por_hora": [
+        {
+          "hora": 0,
+          "dias": 34
+        },
+        {
+          "hora": 1,
+          "dias": 3
+        },
+        {
+          "hora": 2,
+          "dias": 1
+        },
+        {
+          "hora": 3,
+          "dias": 0
+        },
+        {
+          "hora": 4,
+          "dias": 1
+        },
+        {
+          "hora": 5,
+          "dias": 1
+        },
+        {
+          "hora": 6,
+          "dias": 1
+        },
+        {
+          "hora": 7,
+          "dias": 6
+        },
+        {
+          "hora": 8,
+          "dias": 17
+        },
+        {
+          "hora": 9,
+          "dias": 21
+        },
+        {
+          "hora": 10,
+          "dias": 58
+        },
+        {
+          "hora": 11,
+          "dias": 195
+        },
+        {
+          "hora": 12,
+          "dias": 584
+        },
+        {
+          "hora": 13,
+          "dias": 1009
+        },
+        {
+          "hora": 14,
+          "dias": 1024
+        },
+        {
+          "hora": 15,
+          "dias": 561
+        },
+        {
+          "hora": 16,
+          "dias": 132
+        },
+        {
+          "hora": 17,
+          "dias": 78
+        },
+        {
+          "hora": 18,
+          "dias": 98
+        },
+        {
+          "hora": 19,
+          "dias": 96
+        },
+        {
+          "hora": 20,
+          "dias": 36
+        },
+        {
+          "hora": 21,
+          "dias": 7
+        },
+        {
+          "hora": 22,
+          "dias": 2
+        },
+        {
+          "hora": 23,
+          "dias": 0
+        }
+      ]
+    }
+  }
+}

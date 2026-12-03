@@ -1,0 +1,21 @@
+{
+  "generado_en": "2026-12-03T01:26:49+00:00",
+  "ultimo_dato": "2026-12-01",
+  "filas_limpias": 272516,
+  "rechazados": {
+    "total": 10900,
+    "por_motivo": [
+      {
+        "motivo": "duplicado_exacto",
+        "filas": 9452
+      },
+      {
+        "motivo": "pico_aislado_vs_mediana_movil",
+        "filas": 1448
+      }
+    ]
+  },
+  "maximo_sin_limpiar": 50.0,
+  "maximo_limpio": 33.9,
+  "unidad": "°C"
+}

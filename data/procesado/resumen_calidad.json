@@ -1,0 +1,1876 @@
+{
+  "archivo_entrada": {
+    "bytes": 38369995,
+    "codificacion": "utf-8",
+    "columnas": [
+      "CodigoEstacion",
+      "CodigoSensor",
+      "FechaObservacion",
+      "ValorObservado",
+      "NombreEstacion",
+      "Departamento",
+      "Municipio",
+      "ZonaHidrografica",
+      "Latitud",
+      "Longitud",
+      "DescripcionSensor",
+      "UnidadMedida"
+    ],
+    "filas_datos": 283416,
+    "nombre": "api_crudo.csv",
+    "sha256": "dc9c0927903683133e0db95199633be37c0de21121354b41da776d6f3923d3e1"
+  },
+  "balance_ok": true,
+  "ciclo_diario_horas_del_texto": {
+    "0027010810/0069": {
+      "amplitud_c": 5.92,
+      "hora_max": 18,
+      "hora_min": 7
+    },
+    "0027015290/0069": {
+      "amplitud_c": 8.8,
+      "hora_max": 13,
+      "hora_min": 5
+    },
+    "0027015300/0069": {
+      "amplitud_c": 8.68,
+      "hora_max": 13,
+      "hora_min": 5
+    },
+    "0027015330/0069": {
+      "amplitud_c": 8.16,
+      "hora_max": 13,
+      "hora_min": 5
+    }
+  },
+  "config": {
+    "ENCODINGS_TO_TRY": [
+      "utf-8",
+      "cp1252",
+      "latin-1"
+    ],
+    "GAP_REPORT_MINUTES": 1440,
+    "NULL_TOKENS": [
+      "",
+      "-",
+      "--",
+      "N/A",
+      "NA",
+      "NAN",
+      "NONE",
+      "NULL",
+      "S/D",
+      "SD"
+    ],
+    "SPIKE_MAX_PASSES": 5,
+    "SPIKE_MIN_PERIODS": 3,
+    "SPIKE_THRESHOLD_C": 5.0,
+    "SPIKE_WINDOW": 5
+  },
+  "coordenadas_por_estacion": {
+    "0027010810": {
+      "variantes": [
+        {
+          "dist_a_canonica_m": 0.0,
+          "filas": 16628,
+          "lat": 6.196888889,
+          "lon": -75.51675
+        },
+        {
+          "dist_a_canonica_m": 12.83,
+          "filas": 1994,
+          "lat": 6.196855556,
+          "lon": -75.516861111
+        }
+      ]
+    },
+    "0027015290": {
+      "variantes": [
+        {
+          "dist_a_canonica_m": 0.0,
+          "filas": 121245,
+          "lat": 6.286333333,
+          "lon": -75.61279167
+        }
+      ]
+    },
+    "0027015300": {
+      "variantes": [
+        {
+          "dist_a_canonica_m": 0.0,
+          "filas": 42545,
+          "lat": 6.253,
+          "lon": -75.55
+        }
+      ]
+    },
+    "0027015330": {
+      "variantes": [
+        {
+          "dist_a_canonica_m": 0.0,
+          "filas": 69565,
+          "lat": 6.221,
+          "lon": -75.589
+        },
+        {
+          "dist_a_canonica_m": 414.18,
+          "filas": 22711,
+          "lat": 6.2246389,
+          "lon": -75.5882
+        },
+        {
+          "dist_a_canonica_m": 417.96,
+          "filas": 8728,
+          "lat": 6.224679,
+          "lon": -75.588225
+        }
+      ]
+    }
+  },
+  "dias_sin_datos_en_ninguna_serie": [
+    {
+      "dias_completos_sin_datos": 73,
+      "siguiente_dia_con_datos": "2005-06-13",
+      "ultimo_dia_con_datos": "2005-03-31"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2005-06-16",
+      "ultimo_dia_con_datos": "2005-06-13"
+    },
+    {
+      "dias_completos_sin_datos": 43,
+      "siguiente_dia_con_datos": "2005-07-31",
+      "ultimo_dia_con_datos": "2005-06-17"
+    },
+    {
+      "dias_completos_sin_datos": 38,
+      "siguiente_dia_con_datos": "2005-09-08",
+      "ultimo_dia_con_datos": "2005-07-31"
+    },
+    {
+      "dias_completos_sin_datos": 38,
+      "siguiente_dia_con_datos": "2005-12-01",
+      "ultimo_dia_con_datos": "2005-10-23"
+    },
+    {
+      "dias_completos_sin_datos": 11,
+      "siguiente_dia_con_datos": "2006-02-17",
+      "ultimo_dia_con_datos": "2006-02-05"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2006-07-21",
+      "ultimo_dia_con_datos": "2006-07-19"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2006-11-22",
+      "ultimo_dia_con_datos": "2006-11-18"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2006-12-08",
+      "ultimo_dia_con_datos": "2006-12-06"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2007-03-20",
+      "ultimo_dia_con_datos": "2007-03-17"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2007-04-22",
+      "ultimo_dia_con_datos": "2007-04-18"
+    },
+    {
+      "dias_completos_sin_datos": 14,
+      "siguiente_dia_con_datos": "2009-12-14",
+      "ultimo_dia_con_datos": "2009-11-29"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2010-01-12",
+      "ultimo_dia_con_datos": "2010-01-08"
+    },
+    {
+      "dias_completos_sin_datos": 8,
+      "siguiente_dia_con_datos": "2011-11-30",
+      "ultimo_dia_con_datos": "2011-11-21"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2014-08-05",
+      "ultimo_dia_con_datos": "2014-08-01"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2014-08-10",
+      "ultimo_dia_con_datos": "2014-08-08"
+    },
+    {
+      "dias_completos_sin_datos": 111,
+      "siguiente_dia_con_datos": "2014-12-03",
+      "ultimo_dia_con_datos": "2014-08-13"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2015-03-16",
+      "ultimo_dia_con_datos": "2015-03-13"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2016-08-28",
+      "ultimo_dia_con_datos": "2016-08-26"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2019-09-18",
+      "ultimo_dia_con_datos": "2019-09-14"
+    },
+    {
+      "dias_completos_sin_datos": 4,
+      "siguiente_dia_con_datos": "2020-10-12",
+      "ultimo_dia_con_datos": "2020-10-07"
+    },
+    {
+      "dias_completos_sin_datos": 4,
+      "siguiente_dia_con_datos": "2021-01-09",
+      "ultimo_dia_con_datos": "2021-01-04"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-03-09",
+      "ultimo_dia_con_datos": "2021-03-07"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2021-04-20",
+      "ultimo_dia_con_datos": "2021-04-17"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-04-22",
+      "ultimo_dia_con_datos": "2021-04-20"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-04-24",
+      "ultimo_dia_con_datos": "2021-04-22"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2021-04-28",
+      "ultimo_dia_con_datos": "2021-04-25"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-04-30",
+      "ultimo_dia_con_datos": "2021-04-28"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-05-02",
+      "ultimo_dia_con_datos": "2021-04-30"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-05-04",
+      "ultimo_dia_con_datos": "2021-05-02"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-05-06",
+      "ultimo_dia_con_datos": "2021-05-04"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-05-09",
+      "ultimo_dia_con_datos": "2021-05-07"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2021-12-06",
+      "ultimo_dia_con_datos": "2021-12-04"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-01-10",
+      "ultimo_dia_con_datos": "2022-01-08"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-02-24",
+      "ultimo_dia_con_datos": "2022-02-22"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-03-06",
+      "ultimo_dia_con_datos": "2022-03-04"
+    },
+    {
+      "dias_completos_sin_datos": 8,
+      "siguiente_dia_con_datos": "2022-03-18",
+      "ultimo_dia_con_datos": "2022-03-09"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2022-03-21",
+      "ultimo_dia_con_datos": "2022-03-18"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-05-15",
+      "ultimo_dia_con_datos": "2022-05-13"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-05-22",
+      "ultimo_dia_con_datos": "2022-05-20"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-07-04",
+      "ultimo_dia_con_datos": "2022-07-02"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-08-10",
+      "ultimo_dia_con_datos": "2022-08-08"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-09-19",
+      "ultimo_dia_con_datos": "2022-09-17"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2022-11-07",
+      "ultimo_dia_con_datos": "2022-11-04"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2022-11-11",
+      "ultimo_dia_con_datos": "2022-11-07"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-11-13",
+      "ultimo_dia_con_datos": "2022-11-11"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2022-11-19",
+      "ultimo_dia_con_datos": "2022-11-15"
+    },
+    {
+      "dias_completos_sin_datos": 5,
+      "siguiente_dia_con_datos": "2022-11-25",
+      "ultimo_dia_con_datos": "2022-11-19"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2022-11-29",
+      "ultimo_dia_con_datos": "2022-11-25"
+    },
+    {
+      "dias_completos_sin_datos": 6,
+      "siguiente_dia_con_datos": "2022-12-14",
+      "ultimo_dia_con_datos": "2022-12-07"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2022-12-18",
+      "ultimo_dia_con_datos": "2022-12-16"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2023-05-17",
+      "ultimo_dia_con_datos": "2023-05-14"
+    },
+    {
+      "dias_completos_sin_datos": 4,
+      "siguiente_dia_con_datos": "2023-09-18",
+      "ultimo_dia_con_datos": "2023-09-13"
+    },
+    {
+      "dias_completos_sin_datos": 151,
+      "siguiente_dia_con_datos": "2024-03-11",
+      "ultimo_dia_con_datos": "2023-10-11"
+    },
+    {
+      "dias_completos_sin_datos": 4,
+      "siguiente_dia_con_datos": "2024-04-29",
+      "ultimo_dia_con_datos": "2024-04-24"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2024-06-16",
+      "ultimo_dia_con_datos": "2024-06-12"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2024-09-13",
+      "ultimo_dia_con_datos": "2024-09-09"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2024-09-19",
+      "ultimo_dia_con_datos": "2024-09-17"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2024-09-22",
+      "ultimo_dia_con_datos": "2024-09-19"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2024-10-05",
+      "ultimo_dia_con_datos": "2024-10-02"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2024-10-13",
+      "ultimo_dia_con_datos": "2024-10-10"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2024-10-17",
+      "ultimo_dia_con_datos": "2024-10-13"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2024-10-20",
+      "ultimo_dia_con_datos": "2024-10-18"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2024-10-25",
+      "ultimo_dia_con_datos": "2024-10-22"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2024-11-09",
+      "ultimo_dia_con_datos": "2024-11-07"
+    },
+    {
+      "dias_completos_sin_datos": 21,
+      "siguiente_dia_con_datos": "2025-02-26",
+      "ultimo_dia_con_datos": "2025-02-04"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2025-03-07",
+      "ultimo_dia_con_datos": "2025-03-05"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2025-05-18",
+      "ultimo_dia_con_datos": "2025-05-16"
+    },
+    {
+      "dias_completos_sin_datos": 3,
+      "siguiente_dia_con_datos": "2025-05-25",
+      "ultimo_dia_con_datos": "2025-05-21"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2025-09-01",
+      "ultimo_dia_con_datos": "2025-08-30"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2025-09-05",
+      "ultimo_dia_con_datos": "2025-09-03"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2025-09-10",
+      "ultimo_dia_con_datos": "2025-09-08"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2026-01-26",
+      "ultimo_dia_con_datos": "2026-01-24"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2026-05-18",
+      "ultimo_dia_con_datos": "2026-05-16"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2026-07-07",
+      "ultimo_dia_con_datos": "2026-07-04"
+    },
+    {
+      "dias_completos_sin_datos": 18,
+      "siguiente_dia_con_datos": "2026-08-12",
+      "ultimo_dia_con_datos": "2026-07-24"
+    },
+    {
+      "dias_completos_sin_datos": 2,
+      "siguiente_dia_con_datos": "2026-08-20",
+      "ultimo_dia_con_datos": "2026-08-17"
+    },
+    {
+      "dias_completos_sin_datos": 1,
+      "siguiente_dia_con_datos": "2026-10-26",
+      "ultimo_dia_con_datos": "2026-10-24"
+    },
+    {
+      "dias_completos_sin_datos": 4,
+      "siguiente_dia_con_datos": "2026-11-19",
+      "ultimo_dia_con_datos": "2026-11-14"
+    }
+  ],
+  "duplicados": {
+    "claves_afectadas": 7413,
+    "copias_extra_por_clave": [
+      1,
+      2,
+      18
+    ],
+    "fecha_max": "2026-07-24 23:01:00",
+    "fecha_min": "2019-08-28 00:00:00",
+    "filas_eliminadas": 9452
+  },
+  "filas_rechazadas": 10900,
+  "filas_salida": 272516,
+  "huecos_mayores_a_1_dia": [
+    {
+      "desde": "2005-03-31 18:37:05",
+      "dias": 76.89,
+      "estacion": "0027015300",
+      "hasta": "2005-06-16 15:57:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2005-06-13 11:03:00",
+      "dias": 87.16,
+      "estacion": "0027015290",
+      "hasta": "2005-09-08 15:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2005-06-17 08:30:00",
+      "dias": 44.57,
+      "estacion": "0027015300",
+      "hasta": "2005-07-31 22:14:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2005-07-31 22:14:00",
+      "dias": 261.73,
+      "estacion": "0027015300",
+      "hasta": "2006-04-19 15:47:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2005-10-23 09:33:00",
+      "dias": 38.98,
+      "estacion": "0027015290",
+      "hasta": "2005-12-01 09:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-02-05 23:39:00",
+      "dias": 11.81,
+      "estacion": "0027015290",
+      "hasta": "2006-02-17 19:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-06-30 08:57:00",
+      "dias": 1.31,
+      "estacion": "0027015290",
+      "hasta": "2006-07-01 16:24:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-07-19 22:01:00",
+      "dias": 1.37,
+      "estacion": "0027015290",
+      "hasta": "2006-07-21 07:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-07-19 22:29:00",
+      "dias": 1.52,
+      "estacion": "0027015300",
+      "hasta": "2006-07-21 11:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-10-24 08:53:00",
+      "dias": 1.34,
+      "estacion": "0027015300",
+      "hasta": "2006-10-25 17:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-10-24 08:55:00",
+      "dias": 1.34,
+      "estacion": "0027015290",
+      "hasta": "2006-10-25 17:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-11-18 09:30:00",
+      "dias": 4.36,
+      "estacion": "0027015290",
+      "hasta": "2006-11-22 18:05:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-11-18 09:50:00",
+      "dias": 4.38,
+      "estacion": "0027015300",
+      "hasta": "2006-11-22 19:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-12-06 13:42:00",
+      "dias": 2.2,
+      "estacion": "0027015290",
+      "hasta": "2006-12-08 18:34:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2006-12-06 14:43:00",
+      "dias": 2.14,
+      "estacion": "0027015300",
+      "hasta": "2006-12-08 18:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2007-03-17 01:01:00",
+      "dias": 3.25,
+      "estacion": "0027015290",
+      "hasta": "2007-03-20 07:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2007-03-17 14:20:01",
+      "dias": 2.69,
+      "estacion": "0027015300",
+      "hasta": "2007-03-20 07:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2007-04-18 15:18:00",
+      "dias": 3.9,
+      "estacion": "0027015300",
+      "hasta": "2007-04-22 13:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2007-04-18 16:00:00",
+      "dias": 3.88,
+      "estacion": "0027015290",
+      "hasta": "2007-04-22 13:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2008-10-17 12:02:00",
+      "dias": 63.1,
+      "estacion": "0027015300",
+      "hasta": "2008-12-19 14:22:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2008-12-18 09:58:00",
+      "dias": 1.0,
+      "estacion": "0027015290",
+      "hasta": "2008-12-19 10:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2008-12-25 09:00:00",
+      "dias": 1.95,
+      "estacion": "0027015300",
+      "hasta": "2008-12-27 07:48:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2009-02-04 08:49:00",
+      "dias": 1.09,
+      "estacion": "0027015300",
+      "hasta": "2009-02-05 11:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2009-03-20 10:59:00",
+      "dias": 9.27,
+      "estacion": "0027015300",
+      "hasta": "2009-03-29 17:34:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2009-03-28 09:00:00",
+      "dias": 1.35,
+      "estacion": "0027015290",
+      "hasta": "2009-03-29 17:30:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2009-06-11 10:52:00",
+      "dias": 1096.55,
+      "estacion": "0027015300",
+      "hasta": "2012-06-12 00:09:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2009-11-29 17:10:00",
+      "dias": 15.04,
+      "estacion": "0027015290",
+      "hasta": "2009-12-14 18:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2010-01-08 14:11:00",
+      "dias": 3.73,
+      "estacion": "0027015290",
+      "hasta": "2010-01-12 07:46:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2011-11-21 10:48:00",
+      "dias": 8.55,
+      "estacion": "0027015290",
+      "hasta": "2011-11-30 00:05:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2012-07-17 06:53:00",
+      "dias": 1.0,
+      "estacion": "0027015290",
+      "hasta": "2012-07-18 07:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2012-09-07 07:58:00",
+      "dias": 1.27,
+      "estacion": "0027015290",
+      "hasta": "2012-09-08 14:26:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2012-09-07 11:54:00",
+      "dias": 1.13,
+      "estacion": "0027015300",
+      "hasta": "2012-09-08 15:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2014-04-29 10:55:00",
+      "dias": 1.2,
+      "estacion": "0027015290",
+      "hasta": "2014-04-30 15:43:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2014-05-23 14:00:00",
+      "dias": 436.13,
+      "estacion": "0027015290",
+      "hasta": "2015-08-02 17:03:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2014-08-01 13:57:00",
+      "dias": 3.71,
+      "estacion": "0027015300",
+      "hasta": "2014-08-05 07:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2014-08-08 15:08:00",
+      "dias": 1.74,
+      "estacion": "0027015300",
+      "hasta": "2014-08-10 08:56:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2015-03-13 15:35:00",
+      "dias": 2.84,
+      "estacion": "0027015330",
+      "hasta": "2015-03-16 11:43:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2015-09-12 07:56:00",
+      "dias": 2.38,
+      "estacion": "0027015290",
+      "hasta": "2015-09-14 17:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2015-12-11 05:20:00",
+      "dias": 135.24,
+      "estacion": "0027015290",
+      "hasta": "2016-04-24 11:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2016-05-06 21:33:00",
+      "dias": 39.56,
+      "estacion": "0027015330",
+      "hasta": "2016-06-15 10:59:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2016-08-17 04:57:00",
+      "dias": 41.24,
+      "estacion": "0027015330",
+      "hasta": "2016-09-27 10:42:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2016-08-22 10:48:00",
+      "dias": 1.3,
+      "estacion": "0027015290",
+      "hasta": "2016-08-23 18:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2016-08-26 10:53:00",
+      "dias": 2.0,
+      "estacion": "0027015290",
+      "hasta": "2016-08-28 10:55:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2016-10-15 23:27:00",
+      "dias": 1.04,
+      "estacion": "0027015330",
+      "hasta": "2016-10-17 00:18:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-01-15 23:23:00",
+      "dias": 1.04,
+      "estacion": "0027015330",
+      "hasta": "2017-01-17 00:15:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-03-04 23:09:00",
+      "dias": 1.05,
+      "estacion": "0027015330",
+      "hasta": "2017-03-06 00:18:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-03-17 08:59:00",
+      "dias": 1.07,
+      "estacion": "0027015330",
+      "hasta": "2017-03-18 10:47:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-06-26 11:00:00",
+      "dias": 1.34,
+      "estacion": "0027015290",
+      "hasta": "2017-06-27 19:09:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-07-10 10:00:00",
+      "dias": 8.7,
+      "estacion": "0027015290",
+      "hasta": "2017-07-19 02:54:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-07-19 16:14:00",
+      "dias": 1.27,
+      "estacion": "0027015290",
+      "hasta": "2017-07-20 22:49:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-08-06 07:00:00",
+      "dias": 1.16,
+      "estacion": "0027015290",
+      "hasta": "2017-08-07 10:46:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-08-11 15:26:00",
+      "dias": 2.6,
+      "estacion": "0027015290",
+      "hasta": "2017-08-14 05:54:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-11-16 05:21:00",
+      "dias": 1.44,
+      "estacion": "0027015330",
+      "hasta": "2017-11-17 16:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-11-18 02:03:00",
+      "dias": 1.25,
+      "estacion": "0027015330",
+      "hasta": "2017-11-19 08:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-11-30 16:04:00",
+      "dias": 3.95,
+      "estacion": "0027015330",
+      "hasta": "2017-12-04 14:57:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-12-15 23:08:00",
+      "dias": 1.04,
+      "estacion": "0027015330",
+      "hasta": "2017-12-17 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2017-12-23 06:01:00",
+      "dias": 2.64,
+      "estacion": "0027015290",
+      "hasta": "2017-12-25 21:28:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2018-02-09 22:41:00",
+      "dias": 23.7,
+      "estacion": "0027015290",
+      "hasta": "2018-03-05 15:25:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2018-06-18 13:46:00",
+      "dias": 1.39,
+      "estacion": "0027015290",
+      "hasta": "2018-06-19 23:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2018-07-20 10:39:00",
+      "dias": 1.51,
+      "estacion": "0027015290",
+      "hasta": "2018-07-21 22:54:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2018-07-21 08:06:00",
+      "dias": 15.25,
+      "estacion": "0027015330",
+      "hasta": "2018-08-05 14:07:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2018-08-12 09:56:00",
+      "dias": 5.12,
+      "estacion": "0027015330",
+      "hasta": "2018-08-17 12:55:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2019-09-14 22:13:00",
+      "dias": 3.08,
+      "estacion": "0027015330",
+      "hasta": "2019-09-18 00:08:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2019-09-14 23:02:00",
+      "dias": 3.04,
+      "estacion": "0027015290",
+      "hasta": "2019-09-18 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2020-10-07 17:01:00",
+      "dias": 4.29,
+      "estacion": "0027015330",
+      "hasta": "2020-10-12 00:05:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-01-04 10:00:00",
+      "dias": 4.62,
+      "estacion": "0027015330",
+      "hasta": "2021-01-09 00:50:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-03-07 22:06:00",
+      "dias": 1.21,
+      "estacion": "0027015330",
+      "hasta": "2021-03-09 03:12:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-04-17 12:06:00",
+      "dias": 2.91,
+      "estacion": "0027015330",
+      "hasta": "2021-04-20 09:58:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-04-20 09:58:00",
+      "dias": 2.13,
+      "estacion": "0027015330",
+      "hasta": "2021-04-22 13:06:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-04-22 14:40:00",
+      "dias": 1.85,
+      "estacion": "0027015330",
+      "hasta": "2021-04-24 11:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-04-25 17:11:00",
+      "dias": 2.65,
+      "estacion": "0027015330",
+      "hasta": "2021-04-28 08:50:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-04-28 08:50:00",
+      "dias": 2.57,
+      "estacion": "0027015330",
+      "hasta": "2021-04-30 22:36:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-04-30 22:36:00",
+      "dias": 1.23,
+      "estacion": "0027015330",
+      "hasta": "2021-05-02 04:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-05-02 04:00:00",
+      "dias": 1.88,
+      "estacion": "0027015330",
+      "hasta": "2021-05-04 01:06:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-05-04 08:55:00",
+      "dias": 1.63,
+      "estacion": "0027015330",
+      "hasta": "2021-05-06 00:03:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-05-06 00:03:00",
+      "dias": 1.33,
+      "estacion": "0027015330",
+      "hasta": "2021-05-07 07:58:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-05-07 20:18:00",
+      "dias": 1.23,
+      "estacion": "0027015330",
+      "hasta": "2021-05-09 01:56:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-05-09 01:56:00",
+      "dias": 1.25,
+      "estacion": "0027015330",
+      "hasta": "2021-05-10 07:58:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-05-13 02:06:00",
+      "dias": 1.12,
+      "estacion": "0027015330",
+      "hasta": "2021-05-14 05:02:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2021-12-04 22:01:00",
+      "dias": 1.08,
+      "estacion": "0027015330",
+      "hasta": "2021-12-06 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-01-08 11:38:00",
+      "dias": 1.52,
+      "estacion": "0027015330",
+      "hasta": "2022-01-10 00:08:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-02-22 17:01:00",
+      "dias": 1.43,
+      "estacion": "0027015330",
+      "hasta": "2022-02-24 03:14:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-03-04 10:29:00",
+      "dias": 1.6,
+      "estacion": "0027015330",
+      "hasta": "2022-03-06 01:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-03-09 07:00:00",
+      "dias": 8.75,
+      "estacion": "0027015330",
+      "hasta": "2022-03-18 01:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-03-18 11:49:00",
+      "dias": 2.54,
+      "estacion": "0027015330",
+      "hasta": "2022-03-21 00:42:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-05-13 05:00:00",
+      "dias": 1.8,
+      "estacion": "0027015330",
+      "hasta": "2022-05-15 00:08:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-05-20 08:52:00",
+      "dias": 1.63,
+      "estacion": "0027015330",
+      "hasta": "2022-05-22 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-07-02 21:01:00",
+      "dias": 1.16,
+      "estacion": "0027015330",
+      "hasta": "2022-07-04 00:56:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-08-08 20:12:00",
+      "dias": 1.16,
+      "estacion": "0027015330",
+      "hasta": "2022-08-10 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-09-17 18:01:00",
+      "dias": 1.28,
+      "estacion": "0027015330",
+      "hasta": "2022-09-19 00:50:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-11-04 08:48:00",
+      "dias": 2.63,
+      "estacion": "0027015330",
+      "hasta": "2022-11-07 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-11-07 22:01:00",
+      "dias": 3.08,
+      "estacion": "0027015330",
+      "hasta": "2022-11-11 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-11-11 07:57:00",
+      "dias": 1.68,
+      "estacion": "0027015330",
+      "hasta": "2022-11-13 00:18:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-11-15 22:04:00",
+      "dias": 3.11,
+      "estacion": "0027015330",
+      "hasta": "2022-11-19 00:38:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-11-19 16:52:00",
+      "dias": 5.3,
+      "estacion": "0027015330",
+      "hasta": "2022-11-25 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-11-25 22:50:00",
+      "dias": 3.06,
+      "estacion": "0027015330",
+      "hasta": "2022-11-29 00:12:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-12-07 08:00:00",
+      "dias": 6.7,
+      "estacion": "0027015330",
+      "hasta": "2022-12-14 00:48:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2022-12-16 06:58:00",
+      "dias": 1.75,
+      "estacion": "0027015330",
+      "hasta": "2022-12-18 00:56:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2023-05-14 22:24:00",
+      "dias": 2.1,
+      "estacion": "0027015330",
+      "hasta": "2023-05-17 00:55:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2023-09-13 04:37:00",
+      "dias": 5.34,
+      "estacion": "0027015330",
+      "hasta": "2023-09-18 12:50:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2023-10-11 14:20:00",
+      "dias": 151.98,
+      "estacion": "0027015330",
+      "hasta": "2024-03-11 13:58:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-04-24 22:17:00",
+      "dias": 4.58,
+      "estacion": "0027015330",
+      "hasta": "2024-04-29 12:14:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-06-12 22:04:00",
+      "dias": 3.66,
+      "estacion": "0027015330",
+      "hasta": "2024-06-16 13:57:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-09-09 14:38:00",
+      "dias": 3.39,
+      "estacion": "0027015330",
+      "hasta": "2024-09-13 00:02:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-09-17 08:50:00",
+      "dias": 1.64,
+      "estacion": "0027015330",
+      "hasta": "2024-09-19 00:06:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-09-19 08:50:00",
+      "dias": 2.64,
+      "estacion": "0027015330",
+      "hasta": "2024-09-22 00:06:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-10-02 13:51:00",
+      "dias": 2.42,
+      "estacion": "0027015330",
+      "hasta": "2024-10-05 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-10-10 20:16:00",
+      "dias": 2.16,
+      "estacion": "0027015330",
+      "hasta": "2024-10-13 00:02:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-10-13 12:00:00",
+      "dias": 3.5,
+      "estacion": "0027015330",
+      "hasta": "2024-10-17 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-10-18 10:51:00",
+      "dias": 1.55,
+      "estacion": "0027015330",
+      "hasta": "2024-10-20 00:05:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-10-22 07:58:00",
+      "dias": 2.67,
+      "estacion": "0027015330",
+      "hasta": "2024-10-25 00:08:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-10-28 08:54:00",
+      "dias": 2.63,
+      "estacion": "0027015330",
+      "hasta": "2024-10-31 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-11-02 15:57:00",
+      "dias": 1.34,
+      "estacion": "0027015330",
+      "hasta": "2024-11-04 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-11-06 10:27:00",
+      "dias": 2.8,
+      "estacion": "0027015330",
+      "hasta": "2024-11-09 05:41:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-11-07 23:00:00",
+      "dias": 1.04,
+      "estacion": "0027010810",
+      "hasta": "2024-11-09 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2024-12-20 03:00:00",
+      "dias": 3.0,
+      "estacion": "0027010810",
+      "hasta": "2024-12-23 03:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-01-31 03:00:00",
+      "dias": 4.04,
+      "estacion": "0027010810",
+      "hasta": "2025-02-04 04:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-02-04 23:00:00",
+      "dias": 21.04,
+      "estacion": "0027010810",
+      "hasta": "2025-02-26 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-02-04 23:04:00",
+      "dias": 21.04,
+      "estacion": "0027015330",
+      "hasta": "2025-02-26 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-03-05 23:00:00",
+      "dias": 1.04,
+      "estacion": "0027010810",
+      "hasta": "2025-03-07 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-03-05 23:07:00",
+      "dias": 1.04,
+      "estacion": "0027015330",
+      "hasta": "2025-03-07 00:01:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-03-20 13:00:00",
+      "dias": 7.54,
+      "estacion": "0027010810",
+      "hasta": "2025-03-28 02:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-04-08 19:00:00",
+      "dias": 1.04,
+      "estacion": "0027010810",
+      "hasta": "2025-04-09 20:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-05-16 23:00:00",
+      "dias": 1.04,
+      "estacion": "0027010810",
+      "hasta": "2025-05-18 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-05-16 23:04:00",
+      "dias": 1.04,
+      "estacion": "0027015330",
+      "hasta": "2025-05-18 00:07:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-05-21 23:00:00",
+      "dias": 3.04,
+      "estacion": "0027010810",
+      "hasta": "2025-05-25 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-05-21 23:35:00",
+      "dias": 3.02,
+      "estacion": "0027015330",
+      "hasta": "2025-05-25 00:04:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-08-30 23:00:00",
+      "dias": 1.04,
+      "estacion": "0027010810",
+      "hasta": "2025-09-01 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-08-30 23:04:00",
+      "dias": 1.04,
+      "estacion": "0027015330",
+      "hasta": "2025-09-01 00:04:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-09-03 23:00:00",
+      "dias": 1.17,
+      "estacion": "0027010810",
+      "hasta": "2025-09-05 03:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-09-03 23:15:00",
+      "dias": 1.05,
+      "estacion": "0027015330",
+      "hasta": "2025-09-05 00:25:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-09-08 23:00:00",
+      "dias": 1.12,
+      "estacion": "0027010810",
+      "hasta": "2025-09-10 02:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-09-08 23:14:00",
+      "dias": 1.07,
+      "estacion": "0027015330",
+      "hasta": "2025-09-10 01:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-11-14 15:55:00",
+      "dias": 1.35,
+      "estacion": "0027015330",
+      "hasta": "2025-11-16 00:26:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2025-11-24 03:04:00",
+      "dias": 1.9,
+      "estacion": "0027015330",
+      "hasta": "2025-11-26 00:34:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-01-24 23:00:00",
+      "dias": 1.04,
+      "estacion": "0027010810",
+      "hasta": "2026-01-26 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-01-24 23:05:00",
+      "dias": 1.05,
+      "estacion": "0027015330",
+      "hasta": "2026-01-26 00:24:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-05-16 23:00:00",
+      "dias": 1.04,
+      "estacion": "0027010810",
+      "hasta": "2026-05-18 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-05-16 23:11:00",
+      "dias": 1.04,
+      "estacion": "0027015330",
+      "hasta": "2026-05-18 00:09:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-07-04 13:00:00",
+      "dias": 2.46,
+      "estacion": "0027010810",
+      "hasta": "2026-07-07 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-07-04 13:58:00",
+      "dias": 2.51,
+      "estacion": "0027015330",
+      "hasta": "2026-07-07 02:07:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-07-24 23:00:00",
+      "dias": 18.04,
+      "estacion": "0027010810",
+      "hasta": "2026-08-12 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-07-24 23:01:00",
+      "dias": 18.08,
+      "estacion": "0027015330",
+      "hasta": "2026-08-12 00:51:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-08-17 22:01:00",
+      "dias": 2.11,
+      "estacion": "0027015330",
+      "hasta": "2026-08-20 00:36:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-08-17 23:00:00",
+      "dias": 2.04,
+      "estacion": "0027010810",
+      "hasta": "2026-08-20 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-08-26 23:00:00",
+      "dias": 8.04,
+      "estacion": "0027010810",
+      "hasta": "2026-09-04 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-10-24 23:00:00",
+      "dias": 1.04,
+      "estacion": "0027010810",
+      "hasta": "2026-10-26 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-10-24 23:01:00",
+      "dias": 1.05,
+      "estacion": "0027015330",
+      "hasta": "2026-10-26 00:19:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-11-14 23:00:00",
+      "dias": 4.04,
+      "estacion": "0027010810",
+      "hasta": "2026-11-19 00:00:00",
+      "sensor": "0069"
+    },
+    {
+      "desde": "2026-11-14 23:40:00",
+      "dias": 4.01,
+      "estacion": "0027015330",
+      "hasta": "2026-11-19 00:00:00",
+      "sensor": "0069"
+    }
+  ],
+  "nombres_canonicos": {
+    "0027010810": "SANTA ELENA",
+    "0027015290": "PAJARITO - AUT",
+    "0027015300": "VILLANUEVA",
+    "0027015330": "APTO OLAYA HERRERA - TX GPRS"
+  },
+  "numpy": "2.5.5",
+  "origen_api": {
+    "api_url": "https://www.datos.gov.co/resource/ccvq-rp9s.json",
+    "campos_extra_ignorados": [],
+    "departamento_municipio_devueltos": [
+      {
+        "Departamento": "ANTIOQUIA",
+        "Municipio": "MEDELLÍN",
+        "filas": 278616
+      },
+      {
+        "Departamento": "Antioquia",
+        "Municipio": "Medellín",
+        "filas": 4800
+      }
+    ],
+    "filas_descargadas": 283416,
+    "filas_reportadas_por_api": 283416,
+    "filtro_soql": "upper(departamento) = 'ANTIOQUIA' AND upper(municipio) = 'MEDELLÍN'",
+    "sensores_devueltos": [
+      {
+        "CodigoSensor": "0069",
+        "DescripcionSensor": "TEMPERATURA DEL AIRE MÁXIMA A 2 m",
+        "filas": 50084
+      },
+      {
+        "CodigoSensor": "0069",
+        "DescripcionSensor": "Temp Max Aire 2 m",
+        "filas": 233332
+      }
+    ]
+  },
+  "pandas": "3.1.2",
+  "pasadas_convergencia_picos": 5,
+  "perfil_columnas": [
+    {
+      "columna": "CodigoEstacion",
+      "ejemplos": "0027015290 | 0027015330 | 0027015300",
+      "longitud_max": 10,
+      "longitud_min": 10,
+      "nulos": 0,
+      "observaciones": "",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "código (texto de largo fijo con ceros a la izquierda)",
+      "unicos": 4
+    },
+    {
+      "columna": "CodigoSensor",
+      "ejemplos": "0069",
+      "longitud_max": 4,
+      "longitud_min": 4,
+      "nulos": 0,
+      "observaciones": "",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "código (texto de largo fijo con ceros a la izquierda)",
+      "unicos": 1
+    },
+    {
+      "columna": "FechaObservacion",
+      "ejemplos": "2026-07-24T16:00:00.000 | 2026-07-24T18:00:00.000 | 2026-07-24T00:00:00.000",
+      "longitud_max": 23,
+      "longitud_min": 23,
+      "nulos": 0,
+      "observaciones": "",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "fecha-hora (texto ISO 8601)",
+      "unicos": 261999
+    },
+    {
+      "columna": "ValorObservado",
+      "ejemplos": "18.8 | 18.9 | 19.1",
+      "longitud_max": 5,
+      "longitud_min": 1,
+      "nulos": 0,
+      "observaciones": "min=0, mediana=20.3, max=50",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "entero/decimal (texto)",
+      "unicos": 298
+    },
+    {
+      "columna": "NombreEstacion",
+      "ejemplos": "PAJARITO - AUT | APTO OLAYA HERRERA - TX GPRS | VILLANUEVA",
+      "longitud_max": 35,
+      "longitud_min": 10,
+      "nulos": 0,
+      "observaciones": "",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "texto",
+      "unicos": 8
+    },
+    {
+      "columna": "Departamento",
+      "ejemplos": "ANTIOQUIA | Antioquia",
+      "longitud_max": 9,
+      "longitud_min": 9,
+      "nulos": 0,
+      "observaciones": "2 variantes de escritura -> 1 tras normalizar mayúsculas/tildes",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "texto",
+      "unicos": 2
+    },
+    {
+      "columna": "Municipio",
+      "ejemplos": "MEDELLÍN | Medellín",
+      "longitud_max": 8,
+      "longitud_min": 8,
+      "nulos": 0,
+      "observaciones": "2 variantes de escritura -> 1 tras normalizar mayúsculas/tildes",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "texto",
+      "unicos": 2
+    },
+    {
+      "columna": "ZonaHidrografica",
+      "ejemplos": "NECHÍ | Nechí",
+      "longitud_max": 5,
+      "longitud_min": 5,
+      "nulos": 0,
+      "observaciones": "2 variantes de escritura -> 1 tras normalizar mayúsculas/tildes",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "texto",
+      "unicos": 2
+    },
+    {
+      "columna": "Latitud",
+      "ejemplos": "6.286333333 | 6.221 | 6.253",
+      "longitud_max": 11,
+      "longitud_min": 5,
+      "nulos": 0,
+      "observaciones": "min=6.19686, mediana=6.253, max=6.28633",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "entero/decimal (texto)",
+      "unicos": 7
+    },
+    {
+      "columna": "Longitud",
+      "ejemplos": "-75.61279167 | -75.589 | -75.55",
+      "longitud_max": 13,
+      "longitud_min": 6,
+      "nulos": 0,
+      "observaciones": "min=-75.6128, mediana=-75.589, max=-75.5168",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "entero/decimal (texto)",
+      "unicos": 7
+    },
+    {
+      "columna": "DescripcionSensor",
+      "ejemplos": "Temp Max Aire 2 m | TEMPERATURA DEL AIRE MÁXIMA A 2 m",
+      "longitud_max": 33,
+      "longitud_min": 17,
+      "nulos": 0,
+      "observaciones": "",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "texto",
+      "unicos": 2
+    },
+    {
+      "columna": "UnidadMedida",
+      "ejemplos": "°C",
+      "longitud_max": 2,
+      "longitud_min": 2,
+      "nulos": 0,
+      "observaciones": "",
+      "pct_nulos": 0.0,
+      "tipo_inferido": "texto",
+      "unicos": 1
+    }
+  ],
+  "pii": {
+    "hallazgos_a_revisar": [
+      {
+        "coincide_por_nombre": [
+          "nombre"
+        ],
+        "coincide_por_valor": {},
+        "columna": "NombreEstacion",
+        "ejemplos": [
+          "PAJARITO - AUT",
+          "APTO OLAYA HERRERA - TX GPRS",
+          "VILLANUEVA",
+          "AEROPUERTO OLAYA HERRERA",
+          "SANTA ELENA"
+        ],
+        "valores_unicos": 8
+      }
+    ]
+  },
+  "rechazos_por_motivo": {
+    "duplicado_exacto": 9452,
+    "pico_aislado_vs_mediana_movil": 1448
+  },
+  "salidas_sha256": {
+    "perfil_columnas.csv": "04f1708a830a7d4a83ea6fdad5977001a9d4087dc9fcd22fcfa2351cb4e208d2",
+    "temperatura_limpia.csv": "c716981b62d4b8e720164d2d7b4da07e6307484da289ecc049a05c67a3904e42",
+    "temperatura_rechazados.csv": "88f6fc5ad36ffc5ad4c5ce0d39f1a58841c36832cada96d89207c233c5337964"
+  },
+  "series": [
+    {
+      "cadencia_tipica_min": 60.0,
+      "descripcion": "TEMPERATURA DEL AIRE MÁXIMA A 2 m",
+      "desde": "2024-10-29 03:00:00",
+      "estacion": "0027010810",
+      "filas": 16080,
+      "hasta": "2026-12-01 23:00:00",
+      "nombre": "SANTA ELENA",
+      "sensor": "0069",
+      "valor_max": 23.2,
+      "valor_media": 14.327,
+      "valor_min": 8.2,
+      "valor_p50": 13.4
+    },
+    {
+      "cadencia_tipica_min": 60.0,
+      "descripcion": "Temp Max Aire 2 m",
+      "desde": "2005-06-13 10:59:00",
+      "estacion": "0027015290",
+      "filas": 119576,
+      "hasta": "2020-03-28 03:00:00",
+      "nombre": "PAJARITO - AUT",
+      "sensor": "0069",
+      "valor_max": 33.3,
+      "valor_media": 20.197,
+      "valor_min": 1.8,
+      "valor_p50": 19.5
+    },
+    {
+      "cadencia_tipica_min": 60.0,
+      "descripcion": "Temp Max Aire 2 m",
+      "desde": "2005-03-31 18:37:05",
+      "estacion": "0027015300",
+      "filas": 42523,
+      "hasta": "2014-08-13 08:19:00",
+      "nombre": "VILLANUEVA",
+      "sensor": "0069",
+      "valor_max": 32.9,
+      "valor_media": 20.499,
+      "valor_min": 10.6,
+      "valor_p50": 19.9
+    },
+    {
+      "cadencia_tipica_min": 60.0,
+      "descripcion": "Temp Max Aire 2 m",
+      "desde": "2014-12-03 15:00:00",
+      "estacion": "0027015330",
+      "filas": 94337,
+      "hasta": "2026-12-01 23:31:00",
+      "nombre": "APTO OLAYA HERRERA - TX GPRS",
+      "sensor": "0069",
+      "valor_max": 33.9,
+      "valor_media": 22.851,
+      "valor_min": 8.0,
+      "valor_p50": 21.9
+    }
+  ],
+  "variantes_texto_original": {
+    "Departamento": {
+      "ANTIOQUIA": 278616,
+      "Antioquia": 4800
+    },
+    "Municipio": {
+      "MEDELLÍN": 278616,
+      "Medellín": 4800
+    },
+    "NombreEstacion": {
+      "AEROPUERTO OLAYA HERRERA": 26394,
+      "AEROPUERTO OLAYA HERRERA [27015330]": 2494,
+      "APTO OLAYA HERRERA - TX GPRS": 69565,
+      "OLAYA HERRERA": 2551,
+      "PAJARITO - AUT": 121245,
+      "SANTA ELENA": 16316,
+      "SANTA ELENA - AUT [27010810]": 2306,
+      "VILLANUEVA": 42545
+    },
+    "ZonaHidrografica": {
+      "NECHÍ": 278616,
+      "Nechí": 4800
+    }
+  }
+}

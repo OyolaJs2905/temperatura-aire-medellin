@@ -1,0 +1,8 @@
+# El script de agregados usa solo la librería estándar de Python (csv, json,
+# argparse, datetime). No requiere dependencias externas.
+#
+# Se deja este archivo para fijar la versión mínima de Python y dar un lugar
+# donde añadir dependencias si en el futuro la fuente pasa a ser --api-url
+# (por ejemplo "requests").
+#
+# Python >= 3.9

@@ -1,0 +1,13 @@
+columna,tipo_inferido,nulos,pct_nulos,unicos,longitud_min,longitud_max,ejemplos,observaciones
+CodigoEstacion,código (texto de largo fijo con ceros a la izquierda),0,0.0,4,10,10,0027015290 | 0027015330 | 0027015300,
+CodigoSensor,código (texto de largo fijo con ceros a la izquierda),0,0.0,1,4,4,0069,
+FechaObservacion,fecha-hora (texto ISO 8601),0,0.0,261999,23,23,2026-07-24T16:00:00.000 | 2026-07-24T18:00:00.000 | 2026-07-24T00:00:00.000,
+ValorObservado,entero/decimal (texto),0,0.0,298,1,5,18.8 | 18.9 | 19.1,"min=0, mediana=20.3, max=50"
+NombreEstacion,texto,0,0.0,8,10,35,PAJARITO - AUT | APTO OLAYA HERRERA - TX GPRS | VILLANUEVA,
+Departamento,texto,0,0.0,2,9,9,ANTIOQUIA | Antioquia,2 variantes de escritura -> 1 tras normalizar mayúsculas/tildes
+Municipio,texto,0,0.0,2,8,8,MEDELLÍN | Medellín,2 variantes de escritura -> 1 tras normalizar mayúsculas/tildes
+ZonaHidrografica,texto,0,0.0,2,5,5,NECHÍ | Nechí,2 variantes de escritura -> 1 tras normalizar mayúsculas/tildes
+Latitud,entero/decimal (texto),0,0.0,7,5,11,6.286333333 | 6.221 | 6.253,"min=6.19686, mediana=6.253, max=6.28633"
+Longitud,entero/decimal (texto),0,0.0,7,6,13,-75.61279167 | -75.589 | -75.55,"min=-75.6128, mediana=-75.589, max=-75.5168"
+DescripcionSensor,texto,0,0.0,2,17,33,Temp Max Aire 2 m | TEMPERATURA DEL AIRE MÁXIMA A 2 m,
+UnidadMedida,texto,0,0.0,1,2,2,°C,
