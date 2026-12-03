@@ -325,6 +325,7 @@ def main(argv=None) -> int:
     generado_en = ahora_iso()
 
     bloque_estaciones = []
+    series_anuales = {}  # codigo_estacion -> [{fecha, maximo, hora_maximo}, ...]
     for cod, info in estaciones.items():
         dias = por_est_max.get(cod, [])
         bloque_estaciones.append({
@@ -333,8 +334,10 @@ def main(argv=None) -> int:
             "ultimo_dia": dias[-1]["fecha"] if dias else None,
             "total_dias": len(dias),
             "ranking": ranking_dias(dias),
-            "serie_anual": dias,  # día -> máximo, ordenado; huecos = días ausentes
+            # serie_anual se sirve aparte (serie_anual.json) para no inflar
+            # este payload: la franja solo necesita un año a la vez.
         })
+        series_anuales[cod] = dias
 
     escribir_json(args.salida / "maximo_diario.json", {
         "generado_en": generado_en,
@@ -343,6 +346,16 @@ def main(argv=None) -> int:
         "estaciones": bloque_estaciones,
     })
     print("  maximo_diario.json listo")
+
+    # Serie anual (máximo diario completo) por estación, en archivo aparte.
+    # La franja del año la lee de aquí, filtrando el año en el cliente.
+    escribir_json(args.salida / "serie_anual.json", {
+        "generado_en": generado_en,
+        "ultimo_dato": ultimo_dato,
+        "sensor": SENSOR_MVP,
+        "estaciones": series_anuales,
+    })
+    print("  serie_anual.json listo")
 
     # Patrón mes/hora
     escribir_json(args.salida / "patron_mes_hora.json", {

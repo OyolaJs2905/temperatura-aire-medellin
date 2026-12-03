@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Confiabilidad, Estacion, MaximoDiario } from "@/lib/tipos";
+import {
+  Confiabilidad,
+  DiaMaximo,
+  Estacion,
+  MaximoDiario,
+  SerieAnual,
+} from "@/lib/tipos";
 import { usarDatos } from "@/lib/usarDatos";
 import {
   fechaLarga,
@@ -13,6 +19,7 @@ import { PanelConfiabilidad } from "./PanelConfiabilidad";
 
 export default function Pagina() {
   const maximo = usarDatos<MaximoDiario>("/api/maximo-diario");
+  const serie = usarDatos<SerieAnual>("/api/serie-anual");
   const confi = usarDatos<Confiabilidad>("/api/confiabilidad");
 
   return (
@@ -31,7 +38,9 @@ export default function Pagina() {
       {maximo.fase === "error" && (
         <ErrorBloque mensaje={maximo.mensaje} status={maximo.status} />
       )}
-      {maximo.fase === "listo" && <Ranking datos={maximo.datos} />}
+      {maximo.fase === "listo" && (
+        <Ranking datos={maximo.datos} serie={serie} />
+      )}
 
       <div className="mt-6">
         {confi.fase === "cargando" && <Cargando que="la confiabilidad" />}
@@ -44,21 +53,39 @@ export default function Pagina() {
   );
 }
 
-function Ranking({ datos }: { datos: MaximoDiario }) {
+type EstadoSerie =
+  | { fase: "cargando" }
+  | { fase: "error"; mensaje: string; status?: number }
+  | { fase: "listo"; datos: SerieAnual };
+
+function Ranking({
+  datos,
+  serie,
+}: {
+  datos: MaximoDiario;
+  serie: EstadoSerie;
+}) {
   const estaciones = datos.estaciones;
   const [codigo, setCodigo] = useState(estaciones[0]?.codigo_estacion ?? "");
   const estacion =
     estaciones.find((e) => e.codigo_estacion === codigo) ?? estaciones[0];
 
+  // serie de la estación seleccionada (vacía mientras carga o si falla)
+  const serieEstacion: DiaMaximo[] = useMemo(() => {
+    if (serie.fase !== "listo") return [];
+    return serie.datos.estaciones[estacion.codigo_estacion] ?? [];
+  }, [serie, estacion]);
+
   // años disponibles de la estación, de más reciente a más antiguo
   const anios = useMemo(() => {
-    const set = new Set(estacion.serie_anual.map((d) => Number(d.fecha.slice(0, 4))));
+    const set = new Set(serieEstacion.map((d) => Number(d.fecha.slice(0, 4))));
     return [...set].sort((a, b) => b - a);
-  }, [estacion]);
+  }, [serieEstacion]);
 
-  const [anio, setAnio] = useState<number>(anios[0]);
-  // si cambia la estación y el año ya no existe, caemos al más reciente
-  const anioValido = anios.includes(anio) ? anio : anios[0];
+  const [anio, setAnio] = useState<number | null>(null);
+  // año efectivo: el elegido si sigue válido, si no el más reciente disponible
+  const anioValido =
+    anio !== null && anios.includes(anio) ? anio : anios[0] ?? null;
 
   return (
     <section className="mt-5">
@@ -92,24 +119,32 @@ function Ranking({ datos }: { datos: MaximoDiario }) {
           <h2 className="text-base font-semibold text-slate-100">
             Máximo diario del año
           </h2>
-          <select
-            value={anioValido}
-            onChange={(e) => setAnio(Number(e.target.value))}
-            className="rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100"
-          >
-            {anios.map((a) => (
-              <option key={a} value={a}>
-                {a}
-              </option>
-            ))}
-          </select>
+          {anioValido !== null && (
+            <select
+              value={anioValido}
+              onChange={(e) => setAnio(Number(e.target.value))}
+              className="rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100"
+            >
+              {anios.map((a) => (
+                <option key={a} value={a}>
+                  {a}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
         <div className="mt-2">
-          <FranjaAnual
-            anio={anioValido}
-            serie={estacion.serie_anual}
-            unidad={estacion.unidad_medida}
-          />
+          {serie.fase === "cargando" && <Cargando que="la franja del año" />}
+          {serie.fase === "error" && (
+            <ErrorBloque mensaje={serie.mensaje} status={serie.status} />
+          )}
+          {serie.fase === "listo" && anioValido !== null && (
+            <FranjaAnual
+              anio={anioValido}
+              serie={serieEstacion}
+              unidad={estacion.unidad_medida}
+            />
+          )}
         </div>
       </div>
 

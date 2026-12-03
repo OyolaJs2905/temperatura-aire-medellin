@@ -18,7 +18,6 @@ export type Estacion = {
   ultimo_dia: string | null;
   total_dias: number;
   ranking: DiaRanking[];
-  serie_anual: DiaMaximo[];
 };
 
 export type MaximoDiario = {
@@ -26,6 +25,13 @@ export type MaximoDiario = {
   ultimo_dato: string | null;
   sensor: string;
   estaciones: Estacion[];
+};
+
+export type SerieAnual = {
+  generado_en: string;
+  ultimo_dato: string | null;
+  sensor: string;
+  estaciones: Record<string, DiaMaximo[]>;
 };
 
 export type Confiabilidad = {
