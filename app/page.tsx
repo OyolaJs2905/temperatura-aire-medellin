@@ -6,6 +6,7 @@ import {
   DiaMaximo,
   Estacion,
   MaximoDiario,
+  PatronMesHora,
   SerieAnual,
 } from "@/lib/tipos";
 import { usarDatos } from "@/lib/usarDatos";
@@ -17,10 +18,12 @@ import {
 } from "@/lib/formato";
 import { FranjaAnual } from "./FranjaAnual";
 import { PanelConfiabilidad } from "./PanelConfiabilidad";
+import { PatronAnual } from "./PatronAnual";
 
 export default function Pagina() {
   const maximo = usarDatos<MaximoDiario>("/api/maximo-diario");
   const serie = usarDatos<SerieAnual>("/api/serie-anual");
+  const patron = usarDatos<PatronMesHora>("/api/patron");
   const confi = usarDatos<Confiabilidad>("/api/confiabilidad");
 
   return (
@@ -40,7 +43,7 @@ export default function Pagina() {
         <ErrorBloque mensaje={maximo.mensaje} status={maximo.status} />
       )}
       {maximo.fase === "listo" && (
-        <Ranking datos={maximo.datos} serie={serie} />
+        <Ranking datos={maximo.datos} serie={serie} patron={patron} />
       )}
 
       <div className="mt-6">
@@ -59,12 +62,19 @@ type EstadoSerie =
   | { fase: "error"; mensaje: string; status?: number }
   | { fase: "listo"; datos: SerieAnual };
 
+type EstadoPatron =
+  | { fase: "cargando" }
+  | { fase: "error"; mensaje: string; status?: number }
+  | { fase: "listo"; datos: PatronMesHora };
+
 function Ranking({
   datos,
   serie,
+  patron,
 }: {
   datos: MaximoDiario;
   serie: EstadoSerie;
+  patron: EstadoPatron;
 }) {
   const estaciones = datos.estaciones;
   const [codigo, setCodigo] = useState(estaciones[0]?.codigo_estacion ?? "");
@@ -158,6 +168,21 @@ function Ranking({
           Todos los empates se muestran; no se corta en 5.
         </p>
         <TablaRanking estacion={estacion} />
+      </div>
+
+      {/* Patrón del año (Etapa 5) */}
+      <div className="mt-6">
+        {patron.fase === "cargando" && <Cargando que="el patrón del año" />}
+        {patron.fase === "error" && (
+          <ErrorBloque mensaje={patron.mensaje} status={patron.status} />
+        )}
+        {patron.fase === "listo" && (
+          <PatronAnual
+            patron={patron.datos}
+            codigoEstacion={estacion.codigo_estacion}
+            unidad={estacion.unidad_medida}
+          />
+        )}
       </div>
 
       <NotaZonaHoraria />
