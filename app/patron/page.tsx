@@ -16,7 +16,6 @@ import { GraficoHora } from "./GraficoHora";
 // Constantes de presentación (documentadas): el umbral y la base del eje son
 // decisiones de diseño del prototipo, no salen del dato.
 const UMBRAL_C = 32; // "días de 32 °C o más"
-const BASE_EJE_C = 24; // el eje de barras empieza en 24 °C
 const PICO_DESDE = 17; // franja horaria destacada
 const PICO_HASTA = 20;
 
@@ -64,6 +63,7 @@ function Contenido({
   const codigos = Object.keys(patron.estaciones);
   const porDefecto = codigos.includes("0027015330") ? "0027015330" : codigos[0];
   const [codigo, setCodigo] = useState(porDefecto);
+  const [baseEje, setBaseEje] = useState(24);
 
   const nombre = (c: string) =>
     nombreEstacionCorto(
@@ -164,13 +164,13 @@ function Contenido({
             <GraficoMes
               meses={datosEst.por_mes}
               umbral={UMBRAL_C}
-              base={BASE_EJE_C}
               mesesConAsterisco={mesesAsterisco}
               unidad={unidad}
+              onBase={setBaseEje}
             />
           </div>
           <p className="mt-3 text-xs text-tinta2">
-            Barra: máxima diaria promedio (eje desde {BASE_EJE_C} °C). Punto:
+            Barra: máxima diaria promedio (eje desde {baseEje} °C). Punto:
             máximo del mes. * mes con menos días de datos.
           </p>
         </div>

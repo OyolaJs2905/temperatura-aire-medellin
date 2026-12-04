@@ -1,25 +1,39 @@
 "use client";
 
+import { useEffect } from "react";
 import { PatronMes } from "@/lib/tipos";
 
 type Props = {
   meses: PatronMes[]; // 12 entradas
   umbral: number; // línea de referencia (p. ej. 32)
-  base: number; // base del eje Y (p. ej. 24)
   mesesConAsterisco: Set<number>; // meses con menos días de datos
   unidad: string;
+  onBase?: (base: number) => void; // informa la base del eje usada
 };
 
 const ETIQUETAS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-export function GraficoMes({ meses, umbral, base, mesesConAsterisco, unidad }: Props) {
+export function GraficoMes({ meses, umbral, mesesConAsterisco, unidad, onBase }: Props) {
   const conDato = meses.filter((m) => m.dias > 0);
   if (!conDato.length) return null;
 
-  // tope del eje: un poco por encima del mayor máximo y del umbral
-  const maxMax = Math.max(...conDato.map((m) => m.maximo ?? 0), umbral);
-  const tope = Math.ceil(maxMax + 1);
+  // Base del eje adaptada a los datos: un par de grados por debajo del menor
+  // promedio mensual, redondeado hacia abajo. Así el eje no empieza en 0
+  // (resalta las diferencias, como el prototipo) pero nunca corta las barras,
+  // sea cual sea la estación (Santa Elena ~16-22, Olaya ~28-31).
+  const minProm = Math.min(...conDato.map((m) => m.promedio_maximo ?? Infinity));
+  const base = Math.max(0, Math.floor(minProm - 2));
+
+  // tope del eje: por encima del mayor máximo y del umbral si aplica
+  const maxMax = Math.max(...conDato.map((m) => m.maximo ?? 0));
+  const tope = Math.ceil(Math.max(maxMax, base + 1) + 1);
   const rango = tope - base || 1;
+
+  const mostrarUmbral = umbral > base && umbral < tope;
+
+  useEffect(() => {
+    onBase?.(base);
+  }, [base, onBase]);
 
   const W = 340;
   const H = 150;
@@ -35,19 +49,23 @@ export function GraficoMes({ meses, umbral, base, mesesConAsterisco, unidad }: P
   return (
     <div>
       <svg viewBox={`0 0 ${W} ${H + 2}`} className="w-full">
-        {/* línea de referencia del umbral */}
-        <line
-          x1={0}
-          x2={W}
-          y1={y(umbral)}
-          y2={y(umbral)}
-          stroke="#1f1e1d"
-          strokeWidth={1}
-          strokeDasharray="3 3"
-        />
-        <text x={W} y={y(umbral) - 3} fontSize={10} fill="#6b6a68" textAnchor="end">
-          {umbral}°C
-        </text>
+        {/* línea de referencia del umbral (solo si cae dentro del rango) */}
+        {mostrarUmbral && (
+          <>
+            <line
+              x1={0}
+              x2={W}
+              y1={y(umbral)}
+              y2={y(umbral)}
+              stroke="#1f1e1d"
+              strokeWidth={1}
+              strokeDasharray="3 3"
+            />
+            <text x={W} y={y(umbral) - 3} fontSize={10} fill="#6b6a68" textAnchor="end">
+              {umbral}°C
+            </text>
+          </>
+        )}
 
         {meses.map((m, i) => {
           const cx = i * slot + slot / 2;
