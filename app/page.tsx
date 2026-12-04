@@ -125,8 +125,9 @@ function Contenido({
         {/* Columna izquierda: ranking */}
         <div>
           <TablaRanking estacion={estacion} />
-          <p className="mt-3 text-sm text-tinta2">
-            Los empates se muestran todos, sin cortar en 5.
+          <p className="mt-2 text-xs text-tinta2">
+            Desplazá la lista para ver todos los días. Los empates se muestran
+            todos, sin cortar en 5.
           </p>
         </div>
 
@@ -191,34 +192,36 @@ function Contenido({
 function TablaRanking({ estacion }: { estacion: Estacion }) {
   const top = estacion.ranking;
   return (
-    <ol className="overflow-hidden rounded-xl border border-borde">
-      {top.map((d, i) => {
-        const primero = i === 0;
-        const empatado = i > 0 && d.maximo === top[i - 1].maximo;
-        return (
-          <li key={d.fecha} className={i > 0 ? "border-t border-borde" : ""}>
-            <Link
-              href={`/dia/${d.fecha}`}
-              className="flex items-center justify-between px-4 py-3 hover:bg-superficie"
-            >
-              <span className={primero ? "font-bold text-tinta" : "text-tinta"}>
-                <span className="text-tinta2">{d.puesto} · </span>
-                {empatado ? "empate · " : ""}
-                {fechaCorta(d.fecha)}
-              </span>
-              <span
-                className={
-                  "font-semibold tabular-nums " +
-                  (primero ? "text-terracota" : "text-tinta")
-                }
+    <div className="max-h-[22rem] overflow-y-auto rounded-xl border border-borde md:max-h-[28rem]">
+      <ol>
+        {top.map((d, i) => {
+          const primero = i === 0;
+          const empatado = i > 0 && d.maximo === top[i - 1].maximo;
+          return (
+            <li key={d.fecha} className={i > 0 ? "border-t border-borde" : ""}>
+              <Link
+                href={`/dia/${d.fecha}`}
+                className="flex items-center justify-between px-4 py-3 hover:bg-superficie"
               >
-                {d.maximo.toFixed(1).replace(".", ",")} {estacion.unidad_medida}
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
+                <span className={primero ? "font-bold text-tinta" : "text-tinta"}>
+                  <span className="text-tinta2">{d.puesto} · </span>
+                  {empatado ? "empate · " : ""}
+                  {fechaCorta(d.fecha)}
+                </span>
+                <span
+                  className={
+                    "font-semibold tabular-nums " +
+                    (primero ? "text-terracota" : "text-tinta")
+                  }
+                >
+                  {d.maximo.toFixed(1).replace(".", ",")} {estacion.unidad_medida}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
