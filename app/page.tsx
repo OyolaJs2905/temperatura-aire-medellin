@@ -7,53 +7,42 @@ import {
   DiaMaximo,
   Estacion,
   MaximoDiario,
-  PatronMesHora,
   SerieAnual,
 } from "@/lib/tipos";
 import { usarDatos } from "@/lib/usarDatos";
-import {
-  fechaLarga,
-  marcaLegible,
-  miles,
-  nombreEstacionCorto,
-} from "@/lib/formato";
+import { fechaCorta, fechaLarga, marcaLegible, nombreEstacionCorto } from "@/lib/formato";
 import { FranjaAnual } from "./FranjaAnual";
 import { PanelConfiabilidad } from "./PanelConfiabilidad";
-import { PatronAnual } from "./PatronAnual";
+import { NavInferior } from "./NavInferior";
 
 export default function Pagina() {
   const maximo = usarDatos<MaximoDiario>("/api/maximo-diario");
   const serie = usarDatos<SerieAnual>("/api/serie-anual");
-  const patron = usarDatos<PatronMesHora>("/api/patron");
   const confi = usarDatos<Confiabilidad>("/api/confiabilidad");
 
+  const fechaDetalle =
+    maximo.fase === "listo"
+      ? maximo.datos.estaciones
+          .flatMap((e) => e.ranking)
+          .reduce<DiaMaximo | null>(
+            (a, b) => (a && a.maximo >= b.maximo ? a : b),
+            null,
+          )?.fecha
+      : undefined;
+
   return (
-    <main className="mx-auto max-w-md px-4 pb-16 pt-6">
-      <header>
-        <h1 className="text-xl font-bold leading-tight text-slate-50">
-          Días más calurosos de Medellín
-        </h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Ranking por estación y qué tan confiable es la cifra. Fuente: IDEAM
-          (datos.gov.co).
-        </p>
-      </header>
-
-      {maximo.fase === "cargando" && <Cargando que="el ranking" />}
-      {maximo.fase === "error" && (
-        <ErrorBloque mensaje={maximo.mensaje} status={maximo.status} />
-      )}
-      {maximo.fase === "listo" && (
-        <Ranking datos={maximo.datos} serie={serie} patron={patron} />
-      )}
-
-      <div className="mt-6">
-        {confi.fase === "cargando" && <Cargando que="la confiabilidad" />}
-        {confi.fase === "error" && (
-          <ErrorBloque mensaje={confi.mensaje} status={confi.status} />
+    <main className="mx-auto w-full max-w-md px-4 py-6 md:max-w-5xl md:px-8 md:py-10">
+      <p className="mb-2 text-sm font-medium text-tinta2">1 · Ranking</p>
+      <section className="rounded-2xl border border-borde bg-tarjeta p-5 shadow-tarjeta md:p-8">
+        {maximo.fase === "cargando" && <Cargando que="el ranking" />}
+        {maximo.fase === "error" && (
+          <ErrorBloque mensaje={maximo.mensaje} status={maximo.status} />
         )}
-        {confi.fase === "listo" && <PanelConfiabilidad datos={confi.datos} />}
-      </div>
+        {maximo.fase === "listo" && (
+          <Contenido datos={maximo.datos} serie={serie} confi={confi} />
+        )}
+        <NavInferior fechaDetalle={fechaDetalle} />
+      </section>
     </main>
   );
 }
@@ -63,166 +52,167 @@ type EstadoSerie =
   | { fase: "error"; mensaje: string; status?: number }
   | { fase: "listo"; datos: SerieAnual };
 
-type EstadoPatron =
+type EstadoConfi =
   | { fase: "cargando" }
   | { fase: "error"; mensaje: string; status?: number }
-  | { fase: "listo"; datos: PatronMesHora };
+  | { fase: "listo"; datos: Confiabilidad };
 
-function Ranking({
+function Contenido({
   datos,
   serie,
-  patron,
+  confi,
 }: {
   datos: MaximoDiario;
   serie: EstadoSerie;
-  patron: EstadoPatron;
+  confi: EstadoConfi;
 }) {
   const estaciones = datos.estaciones;
-  const [codigo, setCodigo] = useState(estaciones[0]?.codigo_estacion ?? "");
+  // Por defecto, Olaya Herrera (la del hallazgo de 33,7 °C); si no está, la primera.
+  const porDefecto =
+    estaciones.find((e) => e.codigo_estacion === "0027015330")?.codigo_estacion ??
+    estaciones[0]?.codigo_estacion ??
+    "";
+  const [codigo, setCodigo] = useState(porDefecto);
   const estacion =
     estaciones.find((e) => e.codigo_estacion === codigo) ?? estaciones[0];
 
-  // serie de la estación seleccionada (vacía mientras carga o si falla)
   const serieEstacion: DiaMaximo[] = useMemo(() => {
     if (serie.fase !== "listo") return [];
     return serie.datos.estaciones[estacion.codigo_estacion] ?? [];
   }, [serie, estacion]);
 
-  // años disponibles de la estación, de más reciente a más antiguo
   const anios = useMemo(() => {
     const set = new Set(serieEstacion.map((d) => Number(d.fecha.slice(0, 4))));
     return [...set].sort((a, b) => b - a);
   }, [serieEstacion]);
 
   const [anio, setAnio] = useState<number | null>(null);
-  // año efectivo: el elegido si sigue válido, si no el más reciente disponible
-  const anioValido =
-    anio !== null && anios.includes(anio) ? anio : anios[0] ?? null;
+  const anioValido = anio !== null && anios.includes(anio) ? anio : anios[0] ?? null;
 
   return (
-    <section className="mt-5">
-      {/* Selector de estación */}
-      <label className="block text-xs font-medium uppercase tracking-wide text-slate-400">
-        Estación
-      </label>
-      <select
-        value={estacion.codigo_estacion}
-        onChange={(e) => setCodigo(e.target.value)}
-        className="mt-1 w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-slate-100"
-      >
-        {estaciones.map((e) => (
-          <option key={e.codigo_estacion} value={e.codigo_estacion}>
-            {nombreEstacionCorto(e.nombre_estacion)}
-          </option>
-        ))}
-      </select>
-
-      <p className="mt-2 text-xs text-slate-500">
-        Serie alimentada por el sensor {estacion.codigo_sensor} ·{" "}
-        {estacion.descripcion_sensor.toLowerCase()}. Datos del{" "}
-        {estacion.primer_dia ? fechaLarga(estacion.primer_dia) : "—"} al{" "}
-        {estacion.ultimo_dia ? fechaLarga(estacion.ultimo_dia) : "—"} (
-        {miles(estacion.total_dias)} días con dato).
+    <div>
+      {/* Encabezado */}
+      <p className="text-sm text-tinta2">
+        Medellín · 2026 · temperatura del aire
       </p>
+      <h1 className="mt-1 text-2xl font-bold leading-tight text-tinta">
+        Los días más calurosos del año
+      </h1>
 
-      {/* Franja anual */}
-      <div className="mt-5">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-base font-semibold text-slate-100">
-            Máximo diario del año
-          </h2>
-          {anioValido !== null && (
-            <select
-              value={anioValido}
-              onChange={(e) => setAnio(Number(e.target.value))}
-              className="rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100"
+      {/* Pastillas de estación */}
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        {estaciones.map((e) => {
+          const activo = e.codigo_estacion === estacion.codigo_estacion;
+          return (
+            <button
+              key={e.codigo_estacion}
+              onClick={() => setCodigo(e.codigo_estacion)}
+              className={
+                "rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors " +
+                (activo
+                  ? "bg-terracota-oscuro text-white"
+                  : "border border-borde bg-tarjeta text-tinta hover:bg-superficie")
+              }
             >
-              {anios.map((a) => (
-                <option key={a} value={a}>
-                  {a}
-                </option>
-              ))}
-            </select>
-          )}
+              {nombreEstacionCorto(e.nombre_estacion)}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Layout: móvil columna; PC dos columnas */}
+      <div className="mt-5 md:grid md:grid-cols-2 md:gap-8">
+        {/* Columna izquierda: ranking */}
+        <div>
+          <TablaRanking estacion={estacion} />
+          <p className="mt-3 text-sm text-tinta2">
+            Los empates se muestran todos, sin cortar en 5.
+          </p>
         </div>
-        <div className="mt-2">
-          {serie.fase === "cargando" && <Cargando que="la franja del año" />}
-          {serie.fase === "error" && (
-            <ErrorBloque mensaje={serie.mensaje} status={serie.status} />
-          )}
-          {serie.fase === "listo" && anioValido !== null && (
-            <FranjaAnual
-              anio={anioValido}
-              serie={serieEstacion}
-              unidad={estacion.unidad_medida}
-            />
-          )}
+
+        {/* Columna derecha: franja + confiabilidad */}
+        <div className="mt-6 md:mt-0">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-sm font-semibold text-tinta">
+              Máximo diario del año (huecos en blanco)
+            </h2>
+            {anioValido !== null && anios.length > 1 && (
+              <select
+                value={anioValido}
+                onChange={(e) => setAnio(Number(e.target.value))}
+                className="rounded border border-borde bg-tarjeta px-2 py-1 text-sm text-tinta"
+              >
+                {anios.map((a) => (
+                  <option key={a} value={a}>
+                    {a}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+          <div className="mt-2">
+            {serie.fase === "cargando" && <Cargando que="la franja del año" />}
+            {serie.fase === "error" && (
+              <ErrorBloque mensaje={serie.mensaje} status={serie.status} />
+            )}
+            {serie.fase === "listo" && anioValido !== null && (
+              <FranjaAnual
+                anio={anioValido}
+                serie={serieEstacion}
+                unidad={estacion.unidad_medida}
+                nombreEstacion={nombreEstacionCorto(estacion.nombre_estacion)}
+              />
+            )}
+          </div>
+
+          <div className="mt-6">
+            {confi.fase === "cargando" && <Cargando que="la confiabilidad" />}
+            {confi.fase === "error" && (
+              <ErrorBloque mensaje={confi.mensaje} status={confi.status} />
+            )}
+            {confi.fase === "listo" && <PanelConfiabilidad datos={confi.datos} />}
+          </div>
         </div>
       </div>
 
-      {/* Ranking con empates */}
-      <div className="mt-6">
-        <h2 className="text-base font-semibold text-slate-100">
-          Días más calurosos
-        </h2>
-        <p className="text-xs text-slate-500">
-          Todos los empates se muestran; no se corta en 5.
-        </p>
-        <TablaRanking estacion={estacion} />
-      </div>
-
-      {/* Patrón del año (Etapa 5) */}
-      <div className="mt-6">
-        {patron.fase === "cargando" && <Cargando que="el patrón del año" />}
-        {patron.fase === "error" && (
-          <ErrorBloque mensaje={patron.mensaje} status={patron.status} />
-        )}
-        {patron.fase === "listo" && (
-          <PatronAnual
-            patron={patron.datos}
-            codigoEstacion={estacion.codigo_estacion}
-            unidad={estacion.unidad_medida}
-          />
-        )}
-      </div>
-
-      <NotaZonaHoraria />
-      <Generado generado={datos.generado_en} ultimo={datos.ultimo_dato} />
-    </section>
+      <p className="mt-6 text-xs text-tinta2">
+        Serie alimentada por el sensor {estacion.codigo_sensor} ·{" "}
+        {estacion.descripcion_sensor.toLowerCase()}. Hora tal como la publica la
+        fuente; la zona horaria no está documentada por el publicador.
+      </p>
+      <p className="mt-2 text-xs text-tinta2">
+        Último dato: {datos.ultimo_dato ? fechaLarga(datos.ultimo_dato) : "—"} ·
+        Agregados generados el {marcaLegible(datos.generado_en)}.
+      </p>
+    </div>
   );
 }
 
 function TablaRanking({ estacion }: { estacion: Estacion }) {
   const top = estacion.ranking;
-  const maxValor = top[0]?.maximo ?? 1;
-  const minValor = top[top.length - 1]?.maximo ?? 0;
-  const rango = maxValor - minValor || 1;
-
   return (
-    <ol className="mt-2 space-y-1.5">
-      {top.map((d) => {
-        const ancho = 30 + 70 * ((d.maximo - minValor) / rango);
+    <ol className="overflow-hidden rounded-xl border border-borde">
+      {top.map((d, i) => {
+        const primero = i === 0;
+        const empatado = i > 0 && d.maximo === top[i - 1].maximo;
         return (
-          <li key={d.fecha}>
+          <li key={d.fecha} className={i > 0 ? "border-t border-borde" : ""}>
             <Link
               href={`/dia/${d.fecha}`}
-              className="grid grid-cols-[2rem_1fr_auto] items-center gap-2 rounded text-sm hover:bg-slate-800/50"
+              className="flex items-center justify-between px-4 py-3 hover:bg-superficie"
             >
-              <span className="text-right font-mono text-slate-500">
-                {d.puesto}
+              <span className={primero ? "font-bold text-tinta" : "text-tinta"}>
+                <span className="text-tinta2">{d.puesto} · </span>
+                {empatado ? "empate · " : ""}
+                {fechaCorta(d.fecha)}
               </span>
-              <span className="relative overflow-hidden rounded bg-slate-800">
-                <span
-                  className="absolute inset-y-0 left-0 bg-amber-500/25"
-                  style={{ width: `${ancho}%` }}
-                />
-                <span className="relative px-2 py-1 text-slate-200">
-                  {fechaLarga(d.fecha)}{" "}
-                  <span className="text-xs text-slate-500">({d.hora_maximo})</span>
-                </span>
-              </span>
-              <span className="pr-1 font-mono font-semibold text-amber-300">
-                {d.maximo} {estacion.unidad_medida}
+              <span
+                className={
+                  "font-semibold tabular-nums " +
+                  (primero ? "text-terracota" : "text-tinta")
+                }
+              >
+                {d.maximo.toFixed(1).replace(".", ",")} {estacion.unidad_medida}
               </span>
             </Link>
           </li>
@@ -232,52 +222,21 @@ function TablaRanking({ estacion }: { estacion: Estacion }) {
   );
 }
 
-function NotaZonaHoraria() {
-  return (
-    <p className="mt-5 rounded border border-slate-700 bg-slate-800/40 p-3 text-xs text-slate-400">
-      Hora tal como la publica la fuente; la zona horaria no está documentada por
-      el publicador.
-    </p>
-  );
-}
-
-function Generado({
-  generado,
-  ultimo,
-}: {
-  generado: string;
-  ultimo: string | null;
-}) {
-  return (
-    <p className="mt-3 text-[11px] text-slate-500">
-      Último dato: {ultimo ? fechaLarga(ultimo) : "—"} · Agregados generados el{" "}
-      {marcaLegible(generado)}.
-    </p>
-  );
-}
-
 function Cargando({ que }: { que: string }) {
   return (
-    <div className="mt-5 animate-pulse rounded-lg border border-slate-700 bg-slate-800/40 p-4 text-sm text-slate-400">
+    <div className="mt-4 animate-pulse rounded-xl border border-borde bg-superficie p-4 text-sm text-tinta2">
       Cargando {que}…
     </div>
   );
 }
 
-function ErrorBloque({
-  mensaje,
-  status,
-}: {
-  mensaje: string;
-  status?: number;
-}) {
+function ErrorBloque({ mensaje, status }: { mensaje: string; status?: number }) {
   return (
-    <div className="mt-5 rounded-lg border border-rose-800 bg-rose-950/40 p-4">
-      <div className="text-sm font-semibold text-rose-200">
-        No se pudieron cargar los datos
-        {status ? ` (error ${status})` : ""}.
+    <div className="mt-4 rounded-xl border border-terracota/40 bg-terracota/5 p-4">
+      <div className="text-sm font-semibold text-terracota-oscuro">
+        No se pudieron cargar los datos{status ? ` (error ${status})` : ""}.
       </div>
-      <p className="mt-1 text-xs text-rose-300/80">{mensaje}</p>
+      <p className="mt-1 text-xs text-tinta2">{mensaje}</p>
     </div>
   );
 }

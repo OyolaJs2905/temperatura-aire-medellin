@@ -65,10 +65,17 @@ export function diaDelAnio(iso: string): number {
   return Math.round((fecha - inicio) / 86_400_000);
 }
 
-/** Nombre corto de estación para la UI (quita sufijos técnicos). */
+/** Nombre corto de estación para la UI, en Título (como el prototipo).
+ *  "AEROPUERTO OLAYA HERRERA - TX GPRS" -> "Olaya Herrera"; "SANTA ELENA" -> "Santa Elena". */
 export function nombreEstacionCorto(nombre: string): string {
-  return nombre
+  const limpio = nombre
     .replace(/\s*-\s*(AUT|TX GPRS|AUT.*)$/i, "")
     .replace(/\s*\[.*\]\s*/g, "")
+    .replace(/^AEROPUERTO\s+/i, "")
     .trim();
+  return limpio
+    .toLowerCase()
+    .split(/\s+/)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(" ");
 }
