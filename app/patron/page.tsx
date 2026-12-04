@@ -15,7 +15,12 @@ import { GraficoHora } from "./GraficoHora";
 
 // Constantes de presentación (documentadas): el umbral y la base del eje son
 // decisiones de diseño del prototipo, no salen del dato.
-const UMBRAL_C = 32; // "días de 32 °C o más"
+// El umbral de "días calurosos" se adapta a cada estación: percentil 90 de sus
+// máximos diarios, redondeado al entero. Así separa los días calurosos de los
+// normales en el rango propio de cada estación (Olaya ~32 °C, Santa Elena ~20 °C)
+// y las cifras siempre dicen algo útil. Para Olaya coincide con el 32 °C del
+// prototipo.
+const PCT_UMBRAL = 0.9;
 const PICO_DESDE = 17; // franja horaria destacada
 const PICO_HASTA = 20;
 
@@ -77,19 +82,28 @@ function Contenido({
   const datosEst = patron.estaciones[codigo];
   const serieEst = serie.estaciones[codigo] ?? [];
 
+  // Umbral de "día caluroso" para esta estación: percentil 90 de sus máximos,
+  // redondeado al entero. Se recalcula al cambiar de estación.
+  const umbral = useMemo(() => {
+    if (!serieEst.length) return 0;
+    const ordenados = serieEst.map((d) => d.maximo).sort((a, b) => a - b);
+    const idx = Math.min(ordenados.length - 1, Math.floor(ordenados.length * PCT_UMBRAL));
+    return Math.round(ordenados[idx]);
+  }, [serieEst]);
+
   // Días con máximo >= umbral, partidos en ene-abr vs may-nov.
   const { friosDias, calientesDias } = useMemo(() => {
     let frios = 0;
     let calientes = 0;
     for (const d of serieEst) {
-      if (d.maximo >= UMBRAL_C) {
+      if (d.maximo >= umbral) {
         const mes = Number(d.fecha.slice(5, 7));
         if (mes <= 4) frios++;
         else if (mes <= 11) calientes++;
       }
     }
     return { friosDias: frios, calientesDias: calientes };
-  }, [serieEst]);
+  }, [serieEst, umbral]);
 
   // Meses con menos días de datos (asterisco): los que están por debajo de la
   // mediana de días/mes entre los meses con dato.
@@ -145,10 +159,10 @@ function Contenido({
 
       {/* Dos tarjetas de cifra */}
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <Cifra numero={friosDias} texto={`días de ${UMBRAL_C} °C o más entre enero y abril`} />
+        <Cifra numero={friosDias} texto={`días de ${umbral} °C o más entre enero y abril`} />
         <Cifra
           numero={calientesDias}
-          texto={`días de ${UMBRAL_C} °C o más entre mayo y noviembre`}
+          texto={`días de ${umbral} °C o más entre mayo y noviembre`}
           resaltado
         />
       </div>
@@ -163,7 +177,7 @@ function Contenido({
           <div className="mt-3">
             <GraficoMes
               meses={datosEst.por_mes}
-              umbral={UMBRAL_C}
+              umbral={umbral}
               mesesConAsterisco={mesesAsterisco}
               unidad={unidad}
               onBase={setBaseEje}
