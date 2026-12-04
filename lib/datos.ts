@@ -60,9 +60,9 @@ export async function leerConRespaldo<T>(archivo: string): Promise<ResultadoDato
 }
 
 // --------------------------------------------------------------------------- //
-// Detalle de lecturas: archivo grande (~20 MB). Se lee UNA vez de disco y se
-// cachea en memoria del servidor; las peticiones siguientes son instantáneas.
-// No tiene respaldo (por tamaño), así que solo se busca en data/generated/.
+// Detalle de lecturas: recortado a los días del ranking (pesa pocos MB). Se lee
+// UNA vez de disco y se cachea en memoria del servidor. Usa el mismo respaldo
+// que el resto: data/generated/ y, si falta o está dañado, data/backup/.
 // --------------------------------------------------------------------------- //
 type DetalleLecturas = {
   generado_en: string;
@@ -79,19 +79,7 @@ export async function leerDetalleLecturas(): Promise<DetalleLecturas> {
   // Evita leer el archivo dos veces si llegan peticiones en paralelo.
   if (!cargandoDetalle) {
     cargandoDetalle = (async () => {
-      const ruta = path.join(DIR_GENERATED, "detalle_lecturas.json");
-      let texto: string;
-      try {
-        texto = await fs.readFile(ruta, "utf-8");
-      } catch {
-        throw new FuenteNoDisponibleError("detalle_lecturas.json");
-      }
-      let datos: DetalleLecturas;
-      try {
-        datos = JSON.parse(texto) as DetalleLecturas;
-      } catch {
-        throw new FuenteNoDisponibleError("detalle_lecturas.json");
-      }
+      const { datos } = await leerConRespaldo<DetalleLecturas>("detalle_lecturas.json");
       cacheDetalle = datos;
       return datos;
     })();

@@ -212,19 +212,27 @@ def patron_mes_hora(por_estacion_maximos):
     return resultado
 
 
-def detalle_lecturas(filas):
+def detalle_lecturas(filas, dias_incluir=None):
     """Lecturas crudas por estación y día (para la pantalla de detalle).
 
     dict: codigo_estacion -> dia -> lista de {hora, valor} ordenada por hora.
+
+    Si `dias_incluir` es un conjunto de fechas ('AAAA-MM-DD'), solo se conservan
+    esos días (curva completa de cada uno). Así el archivo pesa KB en vez de MB
+    y sí cabe en data/backup/ y en el bundle de Vercel. La pantalla de detalle
+    solo se abre desde el ranking, así que los días del ranking bastan; un día
+    fuera de ese conjunto muestra el mensaje "sin lecturas" ya existente.
     """
     por = defaultdict(lambda: defaultdict(list))
     for r in filas:
+        dia = _dia(r["fecha_observacion"])
+        if dias_incluir is not None and dia not in dias_incluir:
+            continue
         try:
             v = float(r["valor_c"])
         except (TypeError, ValueError):
             continue
         cod = r["codigo_estacion"]
-        dia = _dia(r["fecha_observacion"])
         por[cod][dia].append({"hora": r["fecha_observacion"][11:16],
                               "valor": round(v, 1)})
     salida = {}
@@ -285,17 +293,17 @@ def escribir_json(ruta: Path, datos: dict) -> None:
         f.write("\n")
 
 
-# detalle_lecturas.json es muy grande (serie de 2 min por varios años, ~20 MB).
-# Se genera en data/generated/ para la pantalla de detalle, pero NO se copia al
-# respaldo ni se sube a git (regla de AGENTS.md: no subir archivos grandes).
-# La pantalla de detalle (etapa posterior) servirá el detalle por día, no todo junto.
-NO_BACKUP = {"detalle_lecturas.json"}
+# detalle_lecturas.json recortado (solo días del ranking) pesa KB y SÍ se
+# respalda a git, para que /api/detalle-dia tenga el mismo respaldo que el resto.
+# Si se generó completo (--detalle-completo), es grande y no se sube: en ese caso
+# main() lo añade a NO_BACKUP en tiempo de ejecución.
+NO_BACKUP = set()
 
 
-def copiar_a_backup(generados: Path, backup: Path) -> None:
+def copiar_a_backup(generados: Path, backup: Path, no_backup=NO_BACKUP) -> None:
     backup.mkdir(parents=True, exist_ok=True)
     for j in sorted(generados.glob("*.json")):
-        if j.name in NO_BACKUP:
+        if j.name in no_backup:
             print(f"  (no se respalda {j.name}: archivo grande)")
             continue
         shutil.copy2(j, backup / j.name)
@@ -323,8 +331,12 @@ def main(argv=None) -> int:
     parser.add_argument("--backup", type=Path, default=Path("data/backup"),
                         help="Carpeta de respaldo (se sube a git).")
     parser.add_argument("--con-detalle", action="store_true",
-                        help="Genera detalle_lecturas.json (pesado; para la "
-                             "pantalla de detalle de una etapa posterior).")
+                        help="Genera detalle_lecturas.json (recortado a los días "
+                             "del ranking; para la pantalla de detalle).")
+    parser.add_argument("--detalle-completo", action="store_true",
+                        help="Con --con-detalle, incluye TODOS los días en vez de "
+                             "solo los del ranking. Archivo grande; solo local, "
+                             "no se respalda a git.")
     args = parser.parse_args(argv)
 
     if args.api_url:
@@ -356,14 +368,18 @@ def main(argv=None) -> int:
 
     bloque_estaciones = []
     series_anuales = {}  # codigo_estacion -> [{fecha, maximo, hora_maximo}, ...]
+    dias_ranking = set()  # fechas que la UI enlaza desde el ranking (para el detalle)
     for cod, info in estaciones.items():
         dias = por_est_max.get(cod, [])
+        ranking = ranking_dias(dias)
+        for d in ranking:
+            dias_ranking.add(d["fecha"])
         bloque_estaciones.append({
             **info,
             "primer_dia": dias[0]["fecha"] if dias else None,
             "ultimo_dia": dias[-1]["fecha"] if dias else None,
             "total_dias": len(dias),
-            "ranking": ranking_dias(dias),
+            "ranking": ranking,
             # serie_anual se sirve aparte (serie_anual.json) para no inflar
             # este payload: la franja solo necesita un año a la vez.
         })
@@ -397,15 +413,20 @@ def main(argv=None) -> int:
     })
     print("  patron_mes_hora.json listo")
 
-    # Detalle de lecturas por día (pesado; solo con --con-detalle)
+    # Detalle de lecturas por día (recortado a los días del ranking; pesa KB).
+    # Con --con-detalle. --detalle-completo genera TODOS los días (archivo grande,
+    # solo útil en local; no se respalda).
     if args.con_detalle:
+        incluir = None if args.detalle_completo else dias_ranking
         escribir_json(args.salida / "detalle_lecturas.json", {
             "generado_en": generado_en,
             "ultimo_dato": ultimo_dato,
             "sensor_por_estacion": sensor_por_estacion,
-            "estaciones": detalle_lecturas(filas),
+            "estaciones": detalle_lecturas(filas, incluir),
         })
-        print("  detalle_lecturas.json listo")
+        alcance = ("todos los días" if args.detalle_completo
+                   else f"{len(dias_ranking)} días del ranking")
+        print(f"  detalle_lecturas.json listo ({alcance})")
     else:
         print("  detalle_lecturas.json omitido (usa --con-detalle para generarlo)")
 
@@ -425,7 +446,9 @@ def main(argv=None) -> int:
     })
     print("  confiabilidad.json listo")
 
-    copiar_a_backup(args.salida, args.backup)
+    # El detalle completo (si se pidió) es grande: no se respalda a git.
+    no_backup = {"detalle_lecturas.json"} if (args.con_detalle and args.detalle_completo) else set()
+    copiar_a_backup(args.salida, args.backup, no_backup)
     print(f"Copiado a respaldo: {args.backup}")
     print("Listo.")
     return 0
