@@ -13,9 +13,9 @@ Comprueba:
 
 Uso:
   python scripts/verificar.py \
-      --csv data/procesado/temperatura_limpia.csv \
-      --rechazados data/procesado/temperatura_rechazados.csv \
-      --perfil data/procesado/perfil_columnas.csv \
+      --csv data/clean/temperatura_limpia.csv \
+      --rechazados data/clean/temperatura_rechazados.csv \
+      --perfil data/clean/perfil_columnas.csv \
       --json data/generated
 """
 from __future__ import annotations
@@ -27,20 +27,18 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-SENSOR_MVP = "0069"
-
-
 def cargar_json(p: Path) -> dict:
     with p.open(encoding="utf-8") as f:
         return json.load(f)
 
 
-def dia_mas_caluroso_desde_csv(ruta: Path):
-    """Devuelve (fecha, maximo) del día más caluroso global en el CSV limpio."""
+def dia_mas_caluroso_desde_csv(ruta: Path, sensor_por_estacion: dict):
+    """Devuelve (fecha, maximo) del día más caluroso global en el CSV limpio,
+    usando solo el sensor que corresponde a cada estación."""
     por_dia = {}  # (estacion, dia) -> maximo
     with ruta.open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
-            if r["codigo_sensor"] != SENSOR_MVP:
+            if r["codigo_sensor"] != sensor_por_estacion.get(r["codigo_estacion"]):
                 continue
             try:
                 v = float(r["valor_c"])
@@ -75,11 +73,11 @@ def max_sin_limpiar_desde_csv(ruta: Path):
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Verifica JSON contra CSV.")
     parser.add_argument("--csv", type=Path,
-                        default=Path("data/procesado/temperatura_limpia.csv"))
+                        default=Path("data/clean/temperatura_limpia.csv"))
     parser.add_argument("--rechazados", type=Path,
-                        default=Path("data/procesado/temperatura_rechazados.csv"))
+                        default=Path("data/clean/temperatura_rechazados.csv"))
     parser.add_argument("--perfil", type=Path,
-                        default=Path("data/procesado/perfil_columnas.csv"))
+                        default=Path("data/clean/perfil_columnas.csv"))
     parser.add_argument("--json", type=Path, default=Path("data/generated"))
     args = parser.parse_args(argv)
 
@@ -89,7 +87,8 @@ def main(argv=None) -> int:
     fallos = []
 
     # 1 y 2: día más caluroso y su valor
-    dia_csv, max_csv = dia_mas_caluroso_desde_csv(args.csv)
+    sensor_por_estacion = maximo.get("sensor_por_estacion", {})
+    dia_csv, max_csv = dia_mas_caluroso_desde_csv(args.csv, sensor_por_estacion)
     todos = [d for e in maximo["estaciones"] for d in e["ranking"]]
     mejor = max(todos, key=lambda d: d["maximo"])
     ok_dia = mejor["fecha"] == dia_csv

@@ -7,7 +7,7 @@ solo agrega (máximo diario, detalle por día, patrón mes/hora) y resume las
 cifras de confiabilidad que vienen de otros archivos del proceso de limpieza.
 
 Fuente:
-  - Hoy:      --csv data/procesado/temperatura_limpia.csv
+  - Hoy:      --csv data/clean/temperatura_limpia.csv
   - A futuro: --api-url https://...   (misma interfaz de "fuente", aún no
               implementada; devuelve un error claro).
 
@@ -31,8 +31,35 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-# El sensor que alimenta el MVP. En estos datos solo existe 0069.
-SENSOR_MVP = "0069"
+# Serie que alimenta cada estación del MVP (regla de AGENTS.md: nunca se mezclan
+# sensores; cada estación usa un sensor fijo). Si llega una estación que no está
+# aquí, se usa su sensor con más filas (fallback documentado más abajo).
+#   Santa Elena (0027010810):            sensor 0068 (cada 60 min).
+#   Aeropuerto Olaya Herrera (0027015330): sensor 0071 (cada 2 min).
+# El sensor 0068 de Olaya Herrera no se usa en el MVP (queda para la v2).
+SENSOR_POR_ESTACION = {
+    "0027010810": "0068",
+    "0027015330": "0071",
+}
+
+
+def construir_sensor_por_estacion(filas):
+    """Devuelve el mapa estación -> sensor a usar.
+
+    Parte de SENSOR_POR_ESTACION (lo que fija AGENTS.md). Para cualquier estación
+    no listada, elige su sensor con más filas, de forma determinista, para no
+    dejarla fuera sin aviso (no mezcla sensores: elige uno).
+    """
+    mapa = dict(SENSOR_POR_ESTACION)
+    conteo = defaultdict(lambda: defaultdict(int))
+    for r in filas:
+        conteo[r["codigo_estacion"]][r["codigo_sensor"]] += 1
+    for est, sensores in conteo.items():
+        if est not in mapa:
+            # sensor con más filas; desempata por código de sensor
+            mejor = sorted(sensores.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+            mapa[est] = mejor
+    return mapa
 
 
 def ahora_iso() -> str:
@@ -79,11 +106,10 @@ def _mes(fecha_obs: str) -> int:
 
 
 def construir_estaciones(filas):
-    """Catálogo de estaciones presentes (solo sensor del MVP)."""
+    """Catálogo de estaciones presentes. Recibe filas ya filtradas al sensor
+    que corresponde a cada estación."""
     est = {}
     for r in filas:
-        if r["codigo_sensor"] != SENSOR_MVP:
-            continue
         cod = r["codigo_estacion"]
         if cod not in est:
             est[cod] = {
@@ -105,8 +131,6 @@ def maximo_diario_por_estacion(filas):
     # (estacion, dia) -> (maximo, fecha_observacion_del_maximo)
     acum = {}
     for r in filas:
-        if r["codigo_sensor"] != SENSOR_MVP:
-            continue
         try:
             v = float(r["valor_c"])
         except (TypeError, ValueError):
@@ -195,8 +219,6 @@ def detalle_lecturas(filas):
     """
     por = defaultdict(lambda: defaultdict(list))
     for r in filas:
-        if r["codigo_sensor"] != SENSOR_MVP:
-            continue
         try:
             v = float(r["valor_c"])
         except (TypeError, ValueError):
@@ -291,10 +313,10 @@ def main(argv=None) -> int:
     fuente.add_argument("--api-url", type=str,
                         help="URL de la API de datos (aún no implementada).")
     parser.add_argument("--rechazados", type=Path,
-                        default=Path("data/procesado/temperatura_rechazados.csv"),
+                        default=Path("data/clean/temperatura_rechazados.csv"),
                         help="CSV de filas rechazadas por la limpieza.")
     parser.add_argument("--perfil", type=Path,
-                        default=Path("data/procesado/perfil_columnas.csv"),
+                        default=Path("data/clean/perfil_columnas.csv"),
                         help="CSV de perfil de columnas (trae el máx sin limpiar).")
     parser.add_argument("--salida", type=Path, default=Path("data/generated"),
                         help="Carpeta de salida de los JSON.")
@@ -307,16 +329,24 @@ def main(argv=None) -> int:
 
     if args.api_url:
         print("ERROR: la fuente --api-url aún no está implementada. "
-              "Hoy usa --csv data/procesado/temperatura_limpia.csv.",
+              "Hoy usa --csv data/clean/temperatura_limpia.csv.",
               file=sys.stderr)
         return 2
 
     print(f"Leyendo CSV: {args.csv}")
-    filas, _ = leer_filas_csv(args.csv)
-    print(f"  filas leídas: {len(filas):,}")
+    filas_todas, _ = leer_filas_csv(args.csv)
+    print(f"  filas leídas: {len(filas_todas):,}")
+
+    # Serie a usar por estación (AGENTS.md: un sensor fijo por estación, no se
+    # mezclan). Se filtran las filas para quedarnos solo con esa serie.
+    sensor_por_estacion = construir_sensor_por_estacion(filas_todas)
+    filas = [r for r in filas_todas
+             if r["codigo_sensor"] == sensor_por_estacion.get(r["codigo_estacion"])]
+    print(f"  series por estación: {sensor_por_estacion}")
+    print(f"  filas tras elegir el sensor de cada estación: {len(filas):,}")
 
     estaciones = construir_estaciones(filas)
-    print(f"  estaciones (sensor {SENSOR_MVP}): {len(estaciones)}")
+    print(f"  estaciones: {len(estaciones)}")
 
     # Máximo diario + ranking por estación
     por_est_max = maximo_diario_por_estacion(filas)
@@ -342,7 +372,7 @@ def main(argv=None) -> int:
     escribir_json(args.salida / "maximo_diario.json", {
         "generado_en": generado_en,
         "ultimo_dato": ultimo_dato,
-        "sensor": SENSOR_MVP,
+        "sensor_por_estacion": sensor_por_estacion,
         "estaciones": bloque_estaciones,
     })
     print("  maximo_diario.json listo")
@@ -352,7 +382,7 @@ def main(argv=None) -> int:
     escribir_json(args.salida / "serie_anual.json", {
         "generado_en": generado_en,
         "ultimo_dato": ultimo_dato,
-        "sensor": SENSOR_MVP,
+        "sensor_por_estacion": sensor_por_estacion,
         "estaciones": series_anuales,
     })
     print("  serie_anual.json listo")
@@ -361,7 +391,7 @@ def main(argv=None) -> int:
     escribir_json(args.salida / "patron_mes_hora.json", {
         "generado_en": generado_en,
         "ultimo_dato": ultimo_dato,
-        "sensor": SENSOR_MVP,
+        "sensor_por_estacion": sensor_por_estacion,
         "estaciones": {cod: patron_mes_hora(por_est_max)[cod]
                        for cod in estaciones},
     })
@@ -372,7 +402,7 @@ def main(argv=None) -> int:
         escribir_json(args.salida / "detalle_lecturas.json", {
             "generado_en": generado_en,
             "ultimo_dato": ultimo_dato,
-            "sensor": SENSOR_MVP,
+            "sensor_por_estacion": sensor_por_estacion,
             "estaciones": detalle_lecturas(filas),
         })
         print("  detalle_lecturas.json listo")

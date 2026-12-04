@@ -2,6 +2,14 @@
 data/generated/
 data/raw/
 
+# data/clean/ se regenera desde la API (o desde el CSV fuente); no se sube.
+# El respaldo versionado son los JSON de data/backup/, no los CSV.
+data/clean/
+
+# Directorio temporal del orquestador (si queda por un fallo)
+data/_clean_tmp/
+data/_regresion_tmp/
+
 # Detalle de lecturas: archivo grande (~20 MB), no se sube ni como respaldo
 data/backup/detalle_lecturas.json
 

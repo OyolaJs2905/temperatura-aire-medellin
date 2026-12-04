@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         fecha,
-        sensor: detalle.sensor,
+        sensor_por_estacion: detalle.sensor_por_estacion,
         generado_en: detalle.generado_en,
         ultimo_dato: detalle.ultimo_dato,
         estaciones,

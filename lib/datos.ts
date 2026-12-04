@@ -19,7 +19,7 @@ export class FuenteNoDisponibleError extends Error {
     super(
       `No hay datos disponibles para "${archivo}": ` +
         `faltan tanto data/generated/ como data/backup/, o ambos están dañados. ` +
-        `Corré: python scripts/generar_agregados.py --csv data/procesado/temperatura_limpia.csv`,
+        `Corré: python scripts/generar_agregados.py --csv data/clean/temperatura_limpia.csv`,
     );
     this.name = "FuenteNoDisponibleError";
   }
@@ -67,7 +67,7 @@ export async function leerConRespaldo<T>(archivo: string): Promise<ResultadoDato
 type DetalleLecturas = {
   generado_en: string;
   ultimo_dato: string | null;
-  sensor: string;
+  sensor_por_estacion: Record<string, string>;
   estaciones: Record<string, Record<string, { hora: string; valor: number }[]>>;
 };
 

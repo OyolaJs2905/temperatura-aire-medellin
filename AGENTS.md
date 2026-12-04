@@ -64,3 +64,6 @@ fuente (hoy: CSV limpio; después: API de datos.gov.co)
 - Incluir un script de verificación que compare 3 o 4 cifras clave de los JSON contra el CSV (día más caluroso, su valor máximo, filas rechazadas).
 - No subir `.env`, llaves ni archivos grandes de `data/raw/`.
 - Sin datos personales. El dato no los tiene, pero no se agregan.
+
+## Estaciones excluidas
+- PAJARITO y VILLABUENA se excluyen (por código; ver la constante en scripts/actualizar_datos.py): sus datos están muy desactualizados. No deben aparecer en JSON ni en pantallas.

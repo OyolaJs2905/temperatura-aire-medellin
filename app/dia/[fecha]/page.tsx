@@ -150,7 +150,11 @@ function Detalle({
 
       <p className="mt-4 rounded border border-slate-700 bg-slate-800/40 p-3 text-xs text-slate-400">
         Hora tal como la publica la fuente; la zona horaria no está documentada
-        por el publicador. Sensor {detalle.sensor}.
+        por el publicador.{" "}
+        {series
+          .map((s) => `${s.nombre}: sensor ${detalle.sensor_por_estacion[s.codigo] ?? "?"}`)
+          .join(" · ")}
+        .
       </p>
       <p className="mt-3 text-[11px] text-slate-500">
         Último dato: {detalle.ultimo_dato ? fechaLarga(detalle.ultimo_dato) : "—"}{" "}

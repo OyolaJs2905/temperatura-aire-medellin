@@ -622,6 +622,10 @@ def main():
     ap.add_argument("--desde", help="filtro API: fecha inicial inclusive, AAAA-MM-DD")
     ap.add_argument("--hasta", help="filtro API: fecha final EXCLUSIVA, AAAA-MM-DD")
     ap.add_argument("--where", help="condición SoQL adicional")
+    ap.add_argument("--excluir", nargs="*", default=[], metavar="CODIGO",
+                    help="códigos de estación (CodigoEstacion) a descartar antes de "
+                         "perfilar y limpiar. No cambia ninguna regla de limpieza; "
+                         "solo quita esas filas de la entrada.")
     ap.add_argument("--page-size", type=int, default=API_MAX_PAGE)
     ap.add_argument("--app-token", default=os.environ.get("SOCRATA_APP_TOKEN"),
                     help="token de aplicación Socrata (o variable SOCRATA_APP_TOKEN)")
@@ -636,6 +640,22 @@ def main():
 
     enc = detect_encoding(in_path)
     df_raw = pd.read_csv(in_path, dtype=str, keep_default_na=False, encoding=enc)
+
+    # Exclusión de estaciones por código (antes de perfilar/limpiar). No altera
+    # ninguna regla de limpieza: solo descarta filas cuyo CodigoEstacion esté en
+    # la lista. Se aplica aquí para que esas estaciones no aparezcan en el perfil,
+    # ni en los rechazos, ni en los agregados, ni en la app.
+    if args.excluir:
+        codigos = {c.strip() for c in args.excluir if c.strip()}
+        antes = len(df_raw)
+        presentes = sorted(codigos & set(df_raw["CodigoEstacion"].unique()))
+        ausentes = sorted(codigos - set(df_raw["CodigoEstacion"].unique()))
+        df_raw = df_raw[~df_raw["CodigoEstacion"].isin(codigos)].reset_index(drop=True)
+        print(f"Exclusión por código: {antes - len(df_raw):,} filas quitadas "
+              f"({len(df_raw):,} quedan). Códigos encontrados: {presentes or 'ninguno'}.")
+        if ausentes:
+            print(f"  AVISO: estos códigos a excluir no estaban en los datos: {ausentes}")
+
     perfil = profile_columns(df_raw)
     pii = pii_scan(df_raw)
     out, rej, df_work, meta = clean(df_raw)

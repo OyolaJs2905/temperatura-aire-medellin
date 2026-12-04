@@ -23,14 +23,14 @@ export type Estacion = {
 export type MaximoDiario = {
   generado_en: string;
   ultimo_dato: string | null;
-  sensor: string;
+  sensor_por_estacion: Record<string, string>;
   estaciones: Estacion[];
 };
 
 export type SerieAnual = {
   generado_en: string;
   ultimo_dato: string | null;
-  sensor: string;
+  sensor_por_estacion: Record<string, string>;
   estaciones: Record<string, DiaMaximo[]>;
 };
 
@@ -59,7 +59,7 @@ export type PatronHora = { hora: number; dias: number };
 export type PatronMesHora = {
   generado_en: string;
   ultimo_dato: string | null;
-  sensor: string;
+  sensor_por_estacion: Record<string, string>;
   estaciones: Record<string, { por_mes: PatronMes[]; por_hora: PatronHora[] }>;
 };
 
@@ -67,7 +67,7 @@ export type Lectura = { hora: string; valor: number };
 
 export type DetalleDia = {
   fecha: string;
-  sensor: string;
+  sensor_por_estacion: Record<string, string>;
   generado_en: string;
   ultimo_dato: string | null;
   estaciones: Record<string, Lectura[]>;

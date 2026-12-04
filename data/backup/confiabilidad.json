@@ -1,21 +1,21 @@
 {
-  "generado_en": "2026-12-03T02:50:07+00:00",
-  "ultimo_dato": "2026-12-01",
-  "filas_limpias": 272516,
+  "generado_en": "2026-12-03T23:59:28+00:00",
+  "ultimo_dato": "2026-12-02",
+  "filas_limpias": 215471,
   "rechazados": {
-    "total": 10900,
+    "total": 14015,
     "por_motivo": [
       {
         "motivo": "duplicado_exacto",
-        "filas": 9452
+        "filas": 13680
       },
       {
         "motivo": "pico_aislado_vs_mediana_movil",
-        "filas": 1448
+        "filas": 335
       }
     ]
   },
-  "maximo_sin_limpiar": 50.0,
-  "maximo_limpio": 33.9,
+  "maximo_sin_limpiar": 48.0,
+  "maximo_limpio": 33.7,
   "unidad": "°C"
 }

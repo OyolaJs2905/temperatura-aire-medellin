@@ -1,0 +1,56 @@
+name: Actualizar datos
+
+# Actualiza los datos desde la API de datos.gov.co y, si hay cambios, los
+# commitea. Vercel redesplegará al detectar el commit en main.
+
+on:
+  schedule:
+    # Diario a las 10:00 UTC = 05:00 en Colombia (UTC-5). A esa hora el día
+    # anterior ya está completo en la fuente.
+    - cron: "0 10 * * *"
+  workflow_dispatch: {}  # permite ejecutarlo a mano desde la pestaña Actions
+
+# El job necesita escribir en el repositorio para commitear data/.
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r scripts/requirements.txt
+
+      - name: Actualizar datos desde la API
+        env:
+          # Token opcional de Socrata. Si el secreto no existe, queda vacío y el
+          # script funciona igual (con límites de tasa más bajos).
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
+        run: python scripts/actualizar_datos.py
+
+      - name: Commit de data/ si hay cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Solo se versiona data/backup/ (los JSON); data/clean y data/generated
+          # están en .gitignore por regenerables/grandes.
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Sin cambios en data/. Nada que commitear."
+          else
+            git commit -m "datos: actualización automática desde datos.gov.co"
+            git push
+          fi

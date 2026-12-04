@@ -1,8 +1,10 @@
-# El script de agregados usa solo la librería estándar de Python (csv, json,
-# argparse, datetime). No requiere dependencias externas.
+# Dependencias de los scripts de datos. Python >= 3.9.
 #
-# Se deja este archivo para fijar la versión mínima de Python y dar un lugar
-# donde añadir dependencias si en el futuro la fuente pasa a ser --api-url
-# (por ejemplo "requests").
+# - generar_agregados.py y verificar.py usan solo la librería estándar.
+# - limpieza_temperatura.py (descarga + limpieza) y actualizar_datos.py
+#   (orquestador) requieren pandas, numpy y requests.
 #
-# Python >= 3.9
+# Se fijan versiones mínimas por mayor, probadas en local con pandas 3.x.
+pandas>=2.0
+numpy>=1.24
+requests>=2.28

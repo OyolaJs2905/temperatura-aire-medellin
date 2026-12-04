@@ -2,11 +2,11 @@
 
 ## Problema en una frase
 
-Quien necesita saber cuáles fueron los días más calurosos de Medellín en 2026 hoy tiene que abrir un CSV de 234 mil filas con picos erróneos, duplicados y huecos, y no puede confiar en lo que ve.
+Quien necesita saber cuáles fueron los días más calurosos de Medellín en 2026 hoy tiene que abrir un CSV de más de 230 mil filas con picos erróneos, duplicados y huecos, y no puede confiar en lo que ve.
 
 ## Usuario y decisión
 
-**Usuario** (hipótesis a validar el día 1 con 2 o 3 entrevistas): analista o comunicador de una entidad pública, o periodista de datos, que explica qué pasó con el calor en la ciudad.
+**Usuario** (hipótesis a validar con 2 o 3 entrevistas): analista o comunicador de una entidad pública, o periodista de datos, que explica qué pasó con el calor en la ciudad.
 
 **Decisión:** qué días señalar como los más extremos del año, sabiendo qué tan confiable es esa cifra. Con solo temperatura el producto no puede decir si hubo "ola de calor" ni qué impacto tuvo.
 
@@ -16,19 +16,44 @@ Quien necesita saber cuáles fueron los días más calurosos de Medellín en 202
 2. Detalle del día: curva de lecturas de ese día con el máximo marcado, y la otra estación al lado para contrastar.
 3. Patrón del año: calor por mes y hora en que ocurre el máximo diario.
 
+Además, en todas las pantallas: **frescura del dato**. La app muestra cuándo se generaron los datos (`generado_en`) y la fecha de la última observación (`ultimo_dato`). Los últimos días de la serie se marcan como provisionales.
+
 ## Pantallas y qué dato las alimenta
 
 | Pantalla | Muestra | Dato |
 | --- | --- | --- |
-| Ranking (inicio) | Top de días, más una franja del máximo diario del año con huecos en blanco | `fecha_observacion`, `valor_c`, `codigo_estacion`, `codigo_sensor` de `temperatura_limpia.csv`, agregado a máximo diario |
-| Detalle del día | Curva de ese día en ambas estaciones. Olaya Herrera cada 2 min | Mismo archivo, filtrado por día |
-| Patrón del año | Calor por mes y hora en que ocurre el máximo diario | `fecha_observacion` y `valor_c` de `temperatura_limpia.csv`, agregados por mes y por hora |
+| Ranking (inicio) | Top de días, más una franja del máximo diario del año con huecos en blanco y un panel de confiabilidad (filas rechazadas, máximo sin limpiar frente al limpio) | JSON de máximo diario y de confiabilidad, generados a partir de `temperatura_limpia.csv` |
+| Detalle del día | Curva de ese día en ambas estaciones. Olaya Herrera cada 2 min | JSON de detalle por día |
+| Patrón del año | Calor por mes y hora en que ocurre el máximo diario | JSON de patrón por mes y hora |
 
-Sitio estático sin backend. Los agregados se precalculan con el script y se publican como JSON.
+Series: Santa Elena con el sensor `0068` y Aeropuerto Olaya Herrera con el `0071`. No se mezclan sensores.
+
+## Arquitectura de datos
+
+```
+fuente → limpieza → agregados → JSON → route handlers (caché de 10 min, respaldo) → pantallas
+```
+
+- Un script genera los JSON de agregados. La app no lee el CSV completo.
+- Los route handlers de Next.js sirven los JSON con caché de 10 minutos y usan una copia de respaldo si el archivo principal falta. Si no hay ninguno, la interfaz muestra un error claro.
+- **Fuente hoy:** `data/clean/temperatura_limpia.csv`, con corte al 30 de noviembre de 2026.
+- **Fuente con actualización diaria:** el conjunto de datos.gov.co se actualiza cada día. Un script descarga desde la API (`--api-url`) con filtros por estación, sensor y fecha, convierte la descarga al formato que espera la limpieza, vuelve a limpiar y a agregar, y regenera los JSON. Si falla, no sobrescribe los archivos existentes. Una tarea diaria en GitHub Actions lo ejecuta y hace commit; Vercel redespliega.
+- La fecha de corte que ve el usuario sale de `ultimo_dato`, no se escribe a mano.
 
 ## El hallazgo que queremos mostrar
 
-El día más caluroso de 2026 fue el 20 de mayo, con 33,7 °C, y las máximas del top van de 33,7 a 32,7 °C, solo un grado de diferencia. Se apoya en que 4 de los 5 días más calurosos de Santa Elena coinciden con los de Olaya Herrera, lo que sugiere que son días calurosos de verdad y no fallos de un sensor. Al lado se muestra el contraste con el dato sin limpiar, donde el "máximo" sería de 48 °C; además, el calor de 2026 se concentra de mayo en adelante.
+Con corte al 30 de noviembre de 2026, el día más caluroso del año fue el 20 de mayo, con 33,7 °C, y las máximas del top van de 33,7 a 32,7 °C, solo un grado de diferencia. Se apoya en que 4 de los 5 días más calurosos de Santa Elena coinciden con los de Olaya Herrera, lo que sugiere que son días calurosos de verdad y no fallos de un sensor. Al lado se muestra el contraste con el dato sin limpiar, donde el "máximo" sería de 48 °C; además, el calor de 2026 se concentra de mayo en adelante.
+
+Con la actualización diaria estas cifras pueden cambiar. El texto del hallazgo en la app se genera desde los JSON; el del README y el video se escribe con la cifra del día de la entrega.
+
+## Estado y plan hasta la entrega (viernes 4 de diciembre)
+
+- **Hecho en local:** datos limpios, diccionario, script de agregados, route handlers con respaldo, ranking, detalle del día y patrón del año.
+- **Pendiente, en este orden:**
+  1. Verificación final (cifras contra el CSV, fuente caída, celular) y despliegue en Vercel.
+  2. Confirmar el ID del conjunto en datos.gov.co y copiar su licencia.
+  3. README del reto y video de 2 minutos.
+  4. Si alcanza el tiempo: script de actualización desde la API y tarea diaria en GitHub Actions. Si no alcanza, el README dice que la actualización hoy es manual.
 
 ## Para la versión 2
 
@@ -37,11 +62,11 @@ El día más caluroso de 2026 fue el 20 de mayo, con 33,7 °C, y las máximas de
 - Humedad o índice de calor, que no están en este dato.
 - Aclarar la zona horaria con el publicador. Hoy no está documentada y el máximo diario cae sobre todo entre las 17 y las 19 h, así que el MVP muestra la hora tal como viene en el archivo, con esa nota.
 - Decidir cómo combinar los sensores 0068 y 0071 de Olaya Herrera.
-- Actualización automática del dato, API pública y compartir en imagen.
+- Tratamiento fino de los datos recientes: la mediana móvil puede limpiar distinto los últimos días cuando llega más información.
+- API pública y compartir en imagen.
 
-## Plan de 4 días para 5 personas
+## Riesgos abiertos
 
-- **Día 1:** validación con usuarios (producto), JSON de agregados (datos), esqueleto y diseño de pantallas.
-- **Día 2:** ranking y franja anual.
-- **Día 3:** detalle del día y panel de confiabilidad.
-- **Día 4:** pruebas de cifras contra el CSV, textos de salvedades y publicación.
+- El ID del conjunto en datos.gov.co no está confirmado; la actualización diaria depende de él.
+- La licencia del conjunto está pendiente de copiar de su ficha.
+- La zona horaria de las fechas no está documentada por el publicador.
