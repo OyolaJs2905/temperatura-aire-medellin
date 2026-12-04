@@ -21,8 +21,6 @@ import { GraficoHora } from "./GraficoHora";
 // y las cifras siempre dicen algo útil. Para Olaya coincide con el 32 °C del
 // prototipo.
 const PCT_UMBRAL = 0.9;
-const PICO_DESDE = 17; // franja horaria destacada
-const PICO_HASTA = 20;
 
 export default function PaginaPatron() {
   const patron = usarDatos<PatronMesHora>("/api/patron");
@@ -117,14 +115,28 @@ function Contenido({
     return set;
   }, [datosEst]);
 
-  // "N de cada 10 máximos caen entre PICO_DESDE y PICO_HASTA"
-  const pct10 = useMemo(() => {
-    const total = datosEst.por_hora.reduce((s, h) => s + h.dias, 0);
-    if (!total) return 0;
-    const enPico = datosEst.por_hora
-      .filter((h) => h.hora >= PICO_DESDE && h.hora <= PICO_HASTA)
-      .reduce((s, h) => s + h.dias, 0);
-    return Math.round((enPico / total) * 10);
+  // Franja horaria del pico: la ventana de 4 horas consecutivas donde cae el
+  // mayor número de máximos diarios. Se deriva de los datos de la estación (no
+  // es fija), junto con la proporción de máximos que caen en esa franja.
+  const { picoDesde, picoHasta, pct10 } = useMemo(() => {
+    const porHora = datosEst.por_hora;
+    const total = porHora.reduce((s, h) => s + h.dias, 0);
+    if (!total) return { picoDesde: 0, picoHasta: 0, pct10: 0 };
+    const VENTANA = 4;
+    let mejorInicio = 0;
+    let mejorSuma = -1;
+    for (let inicio = 0; inicio + VENTANA <= 24; inicio++) {
+      const suma = porHora
+        .slice(inicio, inicio + VENTANA)
+        .reduce((s, h) => s + h.dias, 0);
+      if (suma > mejorSuma) {
+        mejorSuma = suma;
+        mejorInicio = inicio;
+      }
+    }
+    const desde = mejorInicio;
+    const hasta = mejorInicio + VENTANA - 1;
+    return { picoDesde: desde, picoHasta: hasta, pct10: Math.round((mejorSuma / total) * 10) };
   }, [datosEst]);
 
   const totalDias = serieEst.length;
@@ -197,13 +209,13 @@ function Contenido({
           <div className="mt-3">
             <GraficoHora
               horas={datosEst.por_hora}
-              horaPicoDesde={PICO_DESDE}
-              horaPicoHasta={PICO_HASTA}
+              horaPicoDesde={picoDesde}
+              horaPicoHasta={picoHasta}
             />
           </div>
           <p className="mt-3 text-xs text-tinta2">
-            {pct10} de cada 10 máximos diarios caen entre las {PICO_DESDE} y las{" "}
-            {PICO_HASTA} h, hora tal como viene en el archivo.
+            {pct10} de cada 10 máximos diarios caen entre las {picoDesde} y las{" "}
+            {picoHasta} h, hora tal como viene en el archivo.
           </p>
         </div>
       </div>

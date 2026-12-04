@@ -53,7 +53,21 @@ function Detalle({
     nombreEstacionCorto(
       catalogo.estaciones.find((e) => e.codigo_estacion === c)?.nombre_estacion ?? c,
     );
-  const cadencia = (c: string) => (detalle.sensor_por_estacion?.[c] === "0071" ? "cada 2 min" : "cada hora");
+  // cadencia real: mediana del intervalo entre lecturas de ese día (en minutos)
+  const cadencia = (c: string) => {
+    const ls = detalle.estaciones[c] ?? [];
+    if (ls.length < 2) return "";
+    const mins = ls.map((l) => {
+      const [h, m] = l.hora.split(":").map(Number);
+      return h * 60 + m;
+    });
+    const difs: number[] = [];
+    for (let i = 1; i < mins.length; i++) difs.push(mins[i] - mins[i - 1]);
+    difs.sort((a, b) => a - b);
+    const med = difs[Math.floor(difs.length / 2)];
+    if (med <= 0) return "";
+    return med < 60 ? `cada ${med} min` : `cada ${Math.round(med / 60)} h`;
+  };
 
   const conDato = Object.keys(detalle.estaciones);
   const inicialPrincipal = conDato.includes("0027015330") ? "0027015330" : conDato[0] ?? "";
@@ -176,7 +190,13 @@ function Detalle({
           </div>
           <p className="mt-3 text-xs text-tinta2">
             Horas tal como vienen en el archivo; la zona horaria no está
-            documentada. El máximo diario cae sobre todo entre las 17 y las 19 h.
+            documentada por el publicador.
+            {(() => {
+              const mp = maxDe(principal);
+              return mp
+                ? ` El máximo de ${nombre(principal)} este día ocurrió a las ${mp.hora}.`
+                : "";
+            })()}
           </p>
         </div>
       </div>

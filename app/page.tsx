@@ -93,7 +93,8 @@ function Contenido({
     <div>
       {/* Encabezado */}
       <p className="text-sm text-tinta2">
-        Medellín · 2026 · temperatura del aire
+        Medellín · {datos.ultimo_dato ? datos.ultimo_dato.slice(0, 4) : "—"} ·
+        temperatura del aire
       </p>
       <h1 className="mt-1 text-2xl font-bold leading-tight text-tinta">
         Los días más calurosos del año
