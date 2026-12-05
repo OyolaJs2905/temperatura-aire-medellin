@@ -46,14 +46,18 @@ Con corte al 2 de diciembre de 2026, el día más caluroso del año fue el 20 de
 
 Con la actualización diaria estas cifras pueden cambiar. El texto del hallazgo en la app se genera desde los JSON; el del README y el video se escribe con la cifra del día de la entrega.
 
-## Estado y plan hasta la entrega (viernes 4 de diciembre)
+## Estado de la entrega (viernes 4 de diciembre)
 
-- **Hecho en local:** datos limpios, diccionario, script de agregados, route handlers con respaldo, ranking, detalle del día y patrón del año.
-- **Pendiente, en este orden:**
-  1. Verificación final (cifras contra el CSV, fuente caída, celular) y despliegue en Vercel.
-  2. Confirmar el ID del conjunto en datos.gov.co y copiar su licencia.
-  3. README del reto y video de 2 minutos.
-  4. Si alcanza el tiempo: script de actualización desde la API y tarea diaria en GitHub Actions. Si no alcanza, el README dice que la actualización hoy es manual.
+Todo lo planeado quedó entregado. Resumen de lo que hoy se tiene:
+
+- **Datos:** CSV limpio, diccionario, script de limpieza reproducible, script de agregados y script de verificación de cifras.
+- **App:** ranking, detalle del día y patrón del año, con route handlers que sirven los JSON desde el servidor, caché de 10 minutos, respaldo en `data/backup/` y error 503 claro si falta la fuente.
+- **Fuente:** ID del conjunto (`sbwg-7ju4`) y licencia (CC BY-SA 4.0) confirmados contra la ficha oficial de datos.gov.co; ambos citados en el README y el diccionario.
+- **Despliegue:** app pública en Vercel (ver URL en el README), con los JSON incluidos en el bundle.
+- **README del reto:** pregunta, fuente con licencia y fecha de corte, cómo correrlo, cómo se usó la IA e integrantes.
+- **Actualización diaria:** `scripts/actualizar_datos.py` descarga de la API, limpia y regenera los JSON; una tarea en GitHub Actions (`.github/workflows/actualizar-datos.yml`) lo corre a diario y commitea los cambios, y Vercel redespliega.
+
+Queda fuera del alcance del MVP y pasa a la v2 lo listado abajo.
 
 ## Para la versión 2
 
@@ -67,6 +71,6 @@ Con la actualización diaria estas cifras pueden cambiar. El texto del hallazgo 
 
 ## Riesgos abiertos
 
-- El ID del conjunto en datos.gov.co no está confirmado; la actualización diaria depende de él.
-- La licencia del conjunto está pendiente de copiar de su ficha.
-- La zona horaria de las fechas no está documentada por el publicador.
+- La zona horaria de las fechas no está documentada por el publicador; el MVP muestra la hora tal como viene, con esa nota visible.
+
+Resueltos durante la entrega: el ID del conjunto (`sbwg-7ju4`) y su licencia (CC BY-SA 4.0) quedaron confirmados contra la ficha oficial de datos.gov.co.
