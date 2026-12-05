@@ -42,7 +42,7 @@ fuente → limpieza → agregados → JSON → route handlers (caché de 10 min,
 
 ## El hallazgo que queremos mostrar
 
-Con corte al 2 de diciembre de 2026, el día más caluroso del año fue el 20 de mayo, con 33,7 °C, y las máximas del top están muy juntas (del orden de 33,7 a 32,7 °C), así que ningún día se despega del resto. Al lado se muestra el contraste con el dato sin limpiar, donde el "máximo" sería de 48 °C; además, el calor de 2026 se concentra de mayo en adelante.
+Con corte al 2 de diciembre de 2026, el día más caluroso del año fue el 20 de mayo, con 33,7 °C, y las máximas del top están muy juntas (del orden de 33,7 a 32,7 °C), así que ningún día se despega del resto. Se apoya en que 4 de los 5 días más calurosos de Santa Elena coinciden con los de Olaya Herrera, lo que sugiere que son días calurosos de verdad y no fallos de un sensor. Al lado se muestra el contraste con el dato sin limpiar, donde el "máximo" sería de 48 °C; además, el calor de 2026 se concentra de mayo en adelante.
 
 Con la actualización diaria estas cifras pueden cambiar. El texto del hallazgo en la app se genera desde los JSON; el del README y el video se escribe con la cifra del día de la entrega.
 

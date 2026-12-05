@@ -39,7 +39,9 @@ del resto: fue un año de varios días calurosos parecidos, no de un pico único
 El contraste con el dato **sin limpiar** es lo que da confianza: ahí el "máximo"
 llegaba a **48 °C**, un valor imposible para temperatura ambiente en Medellín,
 producto de fallas de sensor que la propia ficha del IDEAM advierte. Tras quitar
-duplicados y picos aislados, el máximo real baja a 33,7 °C.
+duplicados y picos aislados, el máximo real baja a 33,7 °C. Además, **4 de los 5
+días más calurosos de Santa Elena coinciden con los de Olaya Herrera**, lo que
+sugiere que fueron días calurosos de verdad y no fallos de un sensor.
 
 Todas las cifras de la app se calculan desde los JSON generados; ninguna está
 escrita a mano. Como la fuente se actualiza a diario, estas cifras pueden
