@@ -1,5 +1,11 @@
 "use client";
 
+/* eslint-disable react-hooks/rules-of-hooks --
+ * `usarDatos` es un hook propio (equivalente a `useDatos`), pero el plugin solo
+ * reconoce el prefijo inglés `use`. Es un hook válido: se llama en el nivel
+ * superior de componentes cliente. Desactivamos la regla solo aquí por el nombre
+ * en español; el resto de reglas de ESLint siguen activas. */
+
 import { useEffect, useState } from "react";
 
 type Estado<T> =

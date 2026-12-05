@@ -16,11 +16,6 @@ const nextConfig = {
     "*.loca.lt",
     "192.168.1.1",
   ],
-  // Evitar que `next dev`/`next build` modifiquen el AGENTS.md del proyecto.
-  agentRules: false,
-  experimental: {
-    agentUpgrade: false,
-  },
 };
 
 export default nextConfig;

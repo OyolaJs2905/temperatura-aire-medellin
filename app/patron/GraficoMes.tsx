@@ -15,14 +15,22 @@ const ETIQUETAS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep"
 
 export function GraficoMes({ meses, umbral, mesesConAsterisco, unidad, onBase }: Props) {
   const conDato = meses.filter((m) => m.dias > 0);
-  if (!conDato.length) return null;
 
   // Base del eje adaptada a los datos: un par de grados por debajo del menor
   // promedio mensual, redondeado hacia abajo. Así el eje no empieza en 0
   // (resalta las diferencias, como el prototipo) pero nunca corta las barras,
   // sea cual sea la estación (Santa Elena ~16-22, Olaya ~28-31).
-  const minProm = Math.min(...conDato.map((m) => m.promedio_maximo ?? Infinity));
+  // Se calcula antes del early return para que los hooks no queden condicionados.
+  const minProm = conDato.length
+    ? Math.min(...conDato.map((m) => m.promedio_maximo ?? Infinity))
+    : 0;
   const base = Math.max(0, Math.floor(minProm - 2));
+
+  useEffect(() => {
+    onBase?.(base);
+  }, [base, onBase]);
+
+  if (!conDato.length) return null;
 
   // tope del eje: por encima del mayor máximo y del umbral si aplica
   const maxMax = Math.max(...conDato.map((m) => m.maximo ?? 0));
@@ -30,10 +38,6 @@ export function GraficoMes({ meses, umbral, mesesConAsterisco, unidad, onBase }:
   const rango = tope - base || 1;
 
   const mostrarUmbral = umbral > base && umbral < tope;
-
-  useEffect(() => {
-    onBase?.(base);
-  }, [base, onBase]);
 
   const W = 340;
   const H = 150;
