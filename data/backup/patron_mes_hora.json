@@ -1,6 +1,6 @@
 {
-  "generado_en": "2026-12-12T03:03:54+00:00",
-  "ultimo_dato": "2026-12-10",
+  "generado_en": "2026-12-13T01:49:56+00:00",
+  "ultimo_dato": "2026-12-11",
   "sensor_por_estacion": {
     "0027010810": "0068",
     "0027015330": "0071"
@@ -76,9 +76,9 @@
         },
         {
           "mes": 12,
-          "dias": 10,
-          "promedio_maximo": 17.5,
-          "maximo": 19.0
+          "dias": 11,
+          "promedio_maximo": 17.7,
+          "maximo": 19.3
         }
       ],
       "por_hora": [
@@ -136,7 +136,7 @@
         },
         {
           "hora": 13,
-          "dias": 24
+          "dias": 25
         },
         {
           "hora": 14,
@@ -250,8 +250,8 @@
         },
         {
           "mes": 12,
-          "dias": 10,
-          "promedio_maximo": 28.4,
+          "dias": 11,
+          "promedio_maximo": 28.5,
           "maximo": 30.9
         }
       ],
@@ -306,7 +306,7 @@
         },
         {
           "hora": 12,
-          "dias": 35
+          "dias": 36
         },
         {
           "hora": 13,
