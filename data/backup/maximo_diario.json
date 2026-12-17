@@ -1,6 +1,6 @@
 {
-  "generado_en": "2026-12-16T19:49:30+00:00",
-  "ultimo_dato": "2026-12-15",
+  "generado_en": "2026-12-17T16:21:01+00:00",
+  "ultimo_dato": "2026-12-16",
   "sensor_por_estacion": {
     "0027010810": "0068",
     "0027015330": "0071"
@@ -13,8 +13,8 @@
       "descripcion_sensor": "TEMPERATURA DEL AIRE A 2 m",
       "unidad_medida": "°C",
       "primer_dia": "2026-01-01",
-      "ultimo_dia": "2026-12-15",
-      "total_dias": 313,
+      "ultimo_dia": "2026-12-16",
+      "total_dias": 314,
       "ranking": [
         {
           "fecha": "2026-05-20",
@@ -59,292 +59,262 @@
           "puesto": 7
         },
         {
+          "fecha": "2026-12-16",
+          "maximo": 20.9,
+          "hora_maximo": "14:00",
+          "puesto": 7
+        },
+        {
           "fecha": "2026-07-08",
           "maximo": 20.8,
           "hora_maximo": "18:00",
-          "puesto": 8
+          "puesto": 9
         },
         {
           "fecha": "2026-08-24",
           "maximo": 20.8,
           "hora_maximo": "13:00",
-          "puesto": 8
+          "puesto": 9
         },
         {
           "fecha": "2026-09-22",
           "maximo": 20.8,
           "hora_maximo": "15:00",
-          "puesto": 8
+          "puesto": 9
         },
         {
           "fecha": "2026-09-29",
           "maximo": 20.8,
           "hora_maximo": "14:00",
-          "puesto": 8
+          "puesto": 9
         },
         {
           "fecha": "2026-11-29",
           "maximo": 20.8,
           "hora_maximo": "13:00",
-          "puesto": 8
+          "puesto": 9
         },
         {
           "fecha": "2026-08-15",
           "maximo": 20.7,
           "hora_maximo": "13:00",
-          "puesto": 13
+          "puesto": 14
         },
         {
           "fecha": "2026-11-10",
           "maximo": 20.7,
           "hora_maximo": "14:00",
-          "puesto": 13
+          "puesto": 14
         },
         {
           "fecha": "2026-05-15",
           "maximo": 20.6,
           "hora_maximo": "19:00",
-          "puesto": 15
+          "puesto": 16
         },
         {
           "fecha": "2026-08-14",
           "maximo": 20.6,
           "hora_maximo": "14:00",
-          "puesto": 15
+          "puesto": 16
         },
         {
           "fecha": "2026-10-09",
           "maximo": 20.6,
           "hora_maximo": "15:00",
-          "puesto": 15
+          "puesto": 16
         },
         {
           "fecha": "2026-06-01",
           "maximo": 20.5,
           "hora_maximo": "20:00",
-          "puesto": 18
+          "puesto": 19
         },
         {
           "fecha": "2026-08-25",
           "maximo": 20.5,
           "hora_maximo": "13:00",
-          "puesto": 18
+          "puesto": 19
         },
         {
           "fecha": "2026-06-11",
           "maximo": 20.4,
           "hora_maximo": "20:00",
-          "puesto": 20
+          "puesto": 21
         },
         {
           "fecha": "2026-12-13",
           "maximo": 20.4,
           "hora_maximo": "14:00",
-          "puesto": 20
+          "puesto": 21
         },
         {
           "fecha": "2026-05-10",
           "maximo": 20.3,
           "hora_maximo": "20:00",
-          "puesto": 22
+          "puesto": 23
         },
         {
           "fecha": "2026-05-31",
           "maximo": 20.3,
           "hora_maximo": "18:00",
-          "puesto": 22
+          "puesto": 23
         },
         {
           "fecha": "2026-11-13",
           "maximo": 20.3,
           "hora_maximo": "13:00",
-          "puesto": 22
+          "puesto": 23
         },
         {
           "fecha": "2026-05-21",
           "maximo": 20.2,
           "hora_maximo": "20:00",
-          "puesto": 25
+          "puesto": 26
         },
         {
           "fecha": "2026-05-25",
           "maximo": 20.2,
           "hora_maximo": "19:00",
-          "puesto": 25
+          "puesto": 26
         },
         {
           "fecha": "2026-05-27",
           "maximo": 20.2,
           "hora_maximo": "19:00",
-          "puesto": 25
+          "puesto": 26
         },
         {
           "fecha": "2026-06-21",
           "maximo": 20.2,
           "hora_maximo": "21:00",
-          "puesto": 25
+          "puesto": 26
         },
         {
           "fecha": "2026-09-09",
           "maximo": 20.2,
           "hora_maximo": "13:00",
-          "puesto": 25
+          "puesto": 26
         },
         {
           "fecha": "2026-09-17",
           "maximo": 20.2,
           "hora_maximo": "15:00",
-          "puesto": 25
+          "puesto": 26
         },
         {
           "fecha": "2026-11-09",
           "maximo": 20.2,
           "hora_maximo": "13:00",
-          "puesto": 25
+          "puesto": 26
         },
         {
           "fecha": "2026-11-30",
           "maximo": 20.2,
           "hora_maximo": "11:00",
-          "puesto": 25
+          "puesto": 26
         },
         {
           "fecha": "2026-05-14",
           "maximo": 20.1,
           "hora_maximo": "19:00",
-          "puesto": 33
+          "puesto": 34
         },
         {
           "fecha": "2026-07-18",
           "maximo": 20.1,
           "hora_maximo": "20:00",
-          "puesto": 33
+          "puesto": 34
         },
         {
           "fecha": "2026-08-16",
           "maximo": 20.1,
           "hora_maximo": "15:00",
-          "puesto": 33
+          "puesto": 34
         },
         {
           "fecha": "2026-09-10",
           "maximo": 20.1,
           "hora_maximo": "14:00",
-          "puesto": 33
+          "puesto": 34
         },
         {
           "fecha": "2026-09-12",
           "maximo": 20.1,
           "hora_maximo": "14:00",
-          "puesto": 33
+          "puesto": 34
         },
         {
           "fecha": "2026-09-21",
           "maximo": 20.1,
           "hora_maximo": "14:00",
-          "puesto": 33
+          "puesto": 34
         },
         {
           "fecha": "2026-04-07",
           "maximo": 20.0,
           "hora_maximo": "19:00",
-          "puesto": 39
+          "puesto": 40
         },
         {
           "fecha": "2026-06-02",
           "maximo": 20.0,
           "hora_maximo": "18:00",
-          "puesto": 39
+          "puesto": 40
         },
         {
           "fecha": "2026-08-13",
           "maximo": 20.0,
           "hora_maximo": "15:00",
-          "puesto": 39
+          "puesto": 40
         },
         {
           "fecha": "2026-08-21",
           "maximo": 20.0,
           "hora_maximo": "15:00",
-          "puesto": 39
+          "puesto": 40
         },
         {
           "fecha": "2026-08-26",
           "maximo": 20.0,
           "hora_maximo": "14:00",
-          "puesto": 39
+          "puesto": 40
         },
         {
           "fecha": "2026-10-30",
           "maximo": 20.0,
           "hora_maximo": "12:00",
-          "puesto": 39
+          "puesto": 40
         },
         {
           "fecha": "2026-11-12",
           "maximo": 20.0,
           "hora_maximo": "13:00",
-          "puesto": 39
+          "puesto": 40
         },
         {
           "fecha": "2026-12-12",
           "maximo": 20.0,
           "hora_maximo": "15:00",
-          "puesto": 39
+          "puesto": 40
         },
         {
           "fecha": "2026-07-01",
           "maximo": 19.9,
           "hora_maximo": "20:00",
-          "puesto": 47
+          "puesto": 48
         },
         {
           "fecha": "2026-07-16",
           "maximo": 19.9,
           "hora_maximo": "19:00",
-          "puesto": 47
+          "puesto": 48
         },
         {
           "fecha": "2026-09-08",
           "maximo": 19.9,
           "hora_maximo": "15:00",
-          "puesto": 47
-        },
-        {
-          "fecha": "2026-02-27",
-          "maximo": 19.8,
-          "hora_maximo": "19:00",
-          "puesto": 50
-        },
-        {
-          "fecha": "2026-04-10",
-          "maximo": 19.8,
-          "hora_maximo": "20:00",
-          "puesto": 50
-        },
-        {
-          "fecha": "2026-05-01",
-          "maximo": 19.8,
-          "hora_maximo": "19:00",
-          "puesto": 50
-        },
-        {
-          "fecha": "2026-05-22",
-          "maximo": 19.8,
-          "hora_maximo": "18:00",
-          "puesto": 50
-        },
-        {
-          "fecha": "2026-06-12",
-          "maximo": 19.8,
-          "hora_maximo": "21:00",
-          "puesto": 50
-        },
-        {
-          "fecha": "2026-06-14",
-          "maximo": 19.8,
-          "hora_maximo": "20:00",
-          "puesto": 50
+          "puesto": 48
         }
       ]
     },
@@ -355,8 +325,8 @@
       "descripcion_sensor": "GPRS - TEMPERATURA DEL AIRE A 2 m",
       "unidad_medida": "°C",
       "primer_dia": "2026-01-01",
-      "ultimo_dia": "2026-12-15",
-      "total_dias": 321,
+      "ultimo_dia": "2026-12-16",
+      "total_dias": 322,
       "ranking": [
         {
           "fecha": "2026-05-20",
@@ -668,6 +638,12 @@
           "fecha": "2026-11-29",
           "maximo": 31.2,
           "hora_maximo": "11:48",
+          "puesto": 49
+        },
+        {
+          "fecha": "2026-12-16",
+          "maximo": 31.2,
+          "hora_maximo": "13:46",
           "puesto": 49
         }
       ]
