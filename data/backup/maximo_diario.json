@@ -1,6 +1,6 @@
 {
-  "generado_en": "2026-12-25T17:05:54+00:00",
-  "ultimo_dato": "2026-12-24",
+  "generado_en": "2026-12-26T16:03:30+00:00",
+  "ultimo_dato": "2026-12-25",
   "sensor_por_estacion": {
     "0027010810": "0068",
     "0027015330": "0071"
@@ -13,8 +13,8 @@
       "descripcion_sensor": "TEMPERATURA DEL AIRE A 2 m",
       "unidad_medida": "°C",
       "primer_dia": "2026-01-01",
-      "ultimo_dia": "2026-12-24",
-      "total_dias": 322,
+      "ultimo_dia": "2026-12-25",
+      "total_dias": 323,
       "ranking": [
         {
           "fecha": "2026-05-20",
@@ -281,58 +281,64 @@
           "puesto": 39
         },
         {
+          "fecha": "2026-12-25",
+          "maximo": 20.1,
+          "hora_maximo": "14:00",
+          "puesto": 39
+        },
+        {
           "fecha": "2026-04-07",
           "maximo": 20.0,
           "hora_maximo": "19:00",
-          "puesto": 45
+          "puesto": 46
         },
         {
           "fecha": "2026-06-02",
           "maximo": 20.0,
           "hora_maximo": "18:00",
-          "puesto": 45
+          "puesto": 46
         },
         {
           "fecha": "2026-08-13",
           "maximo": 20.0,
           "hora_maximo": "15:00",
-          "puesto": 45
+          "puesto": 46
         },
         {
           "fecha": "2026-08-21",
           "maximo": 20.0,
           "hora_maximo": "15:00",
-          "puesto": 45
+          "puesto": 46
         },
         {
           "fecha": "2026-08-26",
           "maximo": 20.0,
           "hora_maximo": "14:00",
-          "puesto": 45
+          "puesto": 46
         },
         {
           "fecha": "2026-10-30",
           "maximo": 20.0,
           "hora_maximo": "12:00",
-          "puesto": 45
+          "puesto": 46
         },
         {
           "fecha": "2026-11-12",
           "maximo": 20.0,
           "hora_maximo": "13:00",
-          "puesto": 45
+          "puesto": 46
         },
         {
           "fecha": "2026-12-12",
           "maximo": 20.0,
           "hora_maximo": "15:00",
-          "puesto": 45
+          "puesto": 46
         },
         {
           "fecha": "2026-12-23",
           "maximo": 20.0,
           "hora_maximo": "14:00",
-          "puesto": 45
+          "puesto": 46
         }
       ]
     },
@@ -343,8 +349,8 @@
       "descripcion_sensor": "GPRS - TEMPERATURA DEL AIRE A 2 m",
       "unidad_medida": "°C",
       "primer_dia": "2026-01-01",
-      "ultimo_dia": "2026-12-24",
-      "total_dias": 330,
+      "ultimo_dia": "2026-12-25",
+      "total_dias": 331,
       "ranking": [
         {
           "fecha": "2026-05-20",
