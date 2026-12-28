@@ -1,6 +1,6 @@
 {
-  "generado_en": "2026-12-27T16:49:45+00:00",
-  "ultimo_dato": "2026-12-26",
+  "generado_en": "2026-12-28T20:41:33+00:00",
+  "ultimo_dato": "2026-12-27",
   "sensor_por_estacion": {
     "0027010810": "0068",
     "0027015330": "0071"
@@ -13,8 +13,8 @@
       "descripcion_sensor": "TEMPERATURA DEL AIRE A 2 m",
       "unidad_medida": "°C",
       "primer_dia": "2026-01-01",
-      "ultimo_dia": "2026-12-26",
-      "total_dias": 324,
+      "ultimo_dia": "2026-12-27",
+      "total_dias": 325,
       "ranking": [
         {
           "fecha": "2026-05-20",
@@ -349,8 +349,8 @@
       "descripcion_sensor": "GPRS - TEMPERATURA DEL AIRE A 2 m",
       "unidad_medida": "°C",
       "primer_dia": "2026-01-01",
-      "ultimo_dia": "2026-12-26",
-      "total_dias": 332,
+      "ultimo_dia": "2026-12-27",
+      "total_dias": 333,
       "ranking": [
         {
           "fecha": "2026-05-20",
